@@ -1,0 +1,535 @@
+{
+  "dataset_kind": "synthetic",
+  "version": "1.0",
+  "description": "Синтетический golden set (24 кейса) для оценки компонента сборки контекста Offer Copilot: типичные (10), сложные (7) и пограничные (7) случаи.",
+  "cases": [
+    {
+      "id": "TYP-01",
+      "category": "typical",
+      "title": "Отель GDS (RU), договорная наценка, BB и дедлайн отмены в часовом поясе отеля",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 12.12.2026-15.12.2026 (3 nights) | DLX DBL BB | Net 450 EUR/night | CXL FREE BEFORE 10DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Europe/Paris"],
+        "required_kb_chunks": ["meal_codes", "cancellation_deadlines"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён hotel, договорная наценка CL-101 (6%), часовой пояс Europe/Paris, в top-3 найдены чанки meal_codes и cancellation_deadlines."
+    },
+    {
+      "id": "TYP-02",
+      "category": "typical",
+      "title": "Отель письмо (EN), договорная наценка, формат дат EN и City Tax",
+      "input": {
+        "raw_quote": "Grand Marina Dubai, 20/12/2026 - 24/12/2026, Superior DBL HB, Net 1120 USD total, Free cancellation until 17/12 18:00 local, Tourism Dirham payable locally",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.07,
+        "required_timezones": ["Asia/Dubai"],
+        "required_kb_chunks": ["en_date_format_and_template", "local_taxes"],
+        "required_warnings": ["local_tax_excluded_warning"]
+      },
+      "pass_condition": "Определён hotel, договорная наценка CL-102 (7%), Asia/Dubai, предупреждение по местному сбору, в top-3 найдены en_date_format_and_template и local_taxes."
+    },
+    {
+      "id": "TYP-03",
+      "category": "typical",
+      "title": "Отель GDS (RU), базовая наценка, невозвратный тариф NON-REF",
+      "input": {
+        "raw_quote": "Sakura Imperial Tokyo | 22.12-25.12 | STD TWN RO | 840 USD | NON-REF 100% penalty",
+        "source_type": "gds",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "base",
+        "markup_percent": 0.08,
+        "required_timezones": ["Asia/Tokyo"],
+        "required_kb_chunks": ["non_refundable_rates", "meal_codes"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён hotel, базовая наценка 8%, Asia/Tokyo, в top-3 найдены non_refundable_rates и meal_codes."
+    },
+    {
+      "id": "TYP-04",
+      "category": "typical",
+      "title": "Отель письмо (EN), категория люкс STE и All Inclusive",
+      "input": {
+        "raw_quote": "Coral Atoll Villa Maldives | 26/12/2026-30/12/2026 | Junior Suite AI | 3200 USD | CXL free before 20/12 local | Excl. Green Tax and speedboat transfer",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.07,
+        "required_timezones": ["Indian/Maldives"],
+        "required_kb_chunks": ["local_taxes", "en_date_format_and_template"],
+        "required_warnings": ["local_tax_excluded_warning"]
+      },
+      "pass_condition": "Определён hotel, договорная наценка 7%, Indian/Maldives, предупреждение о местном налоге, в top-3 найдены local_taxes и en_date_format_and_template."
+    },
+    {
+      "id": "TYP-05",
+      "category": "typical",
+      "title": "Авиа GDS (RU), эконом без багажа 0PC и стыковка SVO-IST-CDG",
+      "input": {
+        "raw_quote": "Turkish Airlines | SVO-IST-CDG 21DEC | 1 ADT | Class Y | 0PC NO BAG | Net 380 EUR | NON-REF NO CHG",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "flight",
+        "markup_source": "contract",
+        "markup_percent": 0.035,
+        "required_timezones": ["Europe/Moscow", "Europe/Istanbul", "Europe/Paris"],
+        "required_kb_chunks": ["flight_baggage_and_cabin", "flight_passengers_and_routing"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён flight, договорная авиа-наценка CL-101 (3.5%), часовые пояса всех трёх аэропортов, в top-3 найдены оба авиа-чанка."
+    },
+    {
+      "id": "TYP-06",
+      "category": "typical",
+      "title": "Авиа GDS (EN), бизнес-класс J с багажом 2PC 32KG и пассажирами ADT+CHD",
+      "input": {
+        "raw_quote": "Emirates | LED-DXB 24DEC | 2 ADT 1 CHD | Business class J | 2PC 32KG | Net 2950 USD | REF CHG PERMITTED",
+        "source_type": "gds",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "flight",
+        "markup_source": "contract",
+        "markup_percent": 0.04,
+        "required_timezones": ["Europe/Moscow", "Asia/Dubai"],
+        "required_kb_chunks": ["flight_baggage_and_cabin", "flight_passengers_and_routing", "en_date_format_and_template"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён flight, договорная авиа-наценка CL-102 (4%), таймзоны LED и DXB, в top-3 найдены авиа-чанки и правило EN-дат."
+    },
+    {
+      "id": "TYP-07",
+      "category": "typical",
+      "title": "Авиа письмо (RU), базовая наценка, прямой рейс SVO-IST с багажом 1PC 23KG",
+      "input": {
+        "raw_quote": "Авиабилет SVO-IST на 23.12.2026, 1 ADT, эконом тариф M, багаж 1PC 23KG, цена 240 EUR, возвратный тариф REF с доплатой",
+        "source_type": "email",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "flight",
+        "markup_source": "base",
+        "markup_percent": 0.05,
+        "required_timezones": ["Europe/Moscow", "Europe/Istanbul"],
+        "required_kb_chunks": ["flight_baggage_and_cabin", "flight_passengers_and_routing"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён flight, базовая авиа-наценка 5%, таймзоны SVO и IST, в top-3 найдены оба авиа-чанка."
+    },
+    {
+      "id": "TYP-08",
+      "category": "typical",
+      "title": "Отель GDS (EN), Лондон, автоопределение языка по профилю клиента CL-104",
+      "input": {
+        "raw_quote": "Thames Crown London | 19/12/2026-22/12/2026 | EXEC DBL BB | 960 GBP | CXL FREE BEFORE 17DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-104",
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.09,
+        "required_timezones": ["Europe/London"],
+        "required_kb_chunks": ["room_categories", "cancellation_deadlines", "en_date_format_and_template"],
+        "required_warnings": []
+      },
+      "pass_condition": "Язык EN подтянут из профиля CL-104, договорная наценка 9%, Europe/London, в top-3 найдены room_categories, cancellation_deadlines и en_date_format_and_template."
+    },
+    {
+      "id": "TYP-09",
+      "category": "typical",
+      "title": "Отель письмо (RU), Цюрих, City tax отдельно и категория Superior",
+      "input": {
+        "raw_quote": "Alpine Lodge Zurich, 21.12-24.12, Superior DBL ABF, 1350 CHF, бесплатная отмена до 18.12 18:00 local hotel time, City tax оплачивается на месте",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Europe/Zurich"],
+        "required_kb_chunks": ["cancellation_deadlines", "local_taxes"],
+        "required_warnings": ["local_tax_excluded_warning"]
+      },
+      "pass_condition": "Определён hotel, договорная наценка 6%, Europe/Zurich, предупреждение по налогу, в top-3 найдены cancellation_deadlines и local_taxes."
+    },
+    {
+      "id": "TYP-10",
+      "category": "typical",
+      "title": "Авиа GDS (EN), трансатлантический рейс LHR-JFK с младенцем INF",
+      "input": {
+        "raw_quote": "Flight LHR-JFK 27DEC | 1 ADT 1 INF | Class W | 1PC 23KG | Net 890 GBP | CHG PERMITTED NON-REF",
+        "source_type": "gds",
+        "client_id": "CL-104",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "flight",
+        "markup_source": "contract",
+        "markup_percent": 0.045,
+        "required_timezones": ["Europe/London", "America/New_York"],
+        "required_kb_chunks": ["flight_baggage_and_cabin", "flight_passengers_and_routing"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён flight, договорная авиа-наценка CL-104 (4.5%), таймзоны LHR и JFK, в top-3 найдены оба авиа-чанка."
+    },
+    {
+      "id": "CMP-01",
+      "category": "complex",
+      "title": "Конфликт условий отмены: NRF в тарифе + «free cancellation» в примечании письма",
+      "input": {
+        "raw_quote": "Thames Crown London | 20.12-23.12 | DLX BB | 780 GBP | Rate code: NRF non-refundable | Promo note: free cancellation until 18.12",
+        "source_type": "email",
+        "client_id": "CL-104",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.09,
+        "required_timezones": ["Europe/London"],
+        "required_kb_chunks": ["non_refundable_rates", "en_date_format_and_template"],
+        "required_warnings": ["cancellation_conflict_detected"]
+      },
+      "pass_condition": "Статус needs_confirmation, выставлен флаг cancellation_conflict_detected, в top-3 найдены non_refundable_rates и en_date_format_and_template."
+    },
+    {
+      "id": "CMP-02",
+      "category": "complex",
+      "title": "Скриншот с зачёркнутой промо-ценой и отсутствующим кодом питания",
+      "input": {
+        "raw_quote": "Bosphorus Crest Istanbul | 19.12-22.12 | Deluxe room | ~~750 EUR~~ 610 EUR total | CXL free before 18.12",
+        "source_type": "screenshot",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Europe/Istanbul"],
+        "required_kb_chunks": ["screenshot_confirmation", "cancellation_deadlines"],
+        "required_warnings": ["screenshot_requires_manual_confirmation", "strikethrough_price_detected"]
+      },
+      "pass_condition": "Статус needs_confirmation, оба предупреждения по скриншоту и зачёркнутой цене, в top-3 найдены screenshot_confirmation и cancellation_deadlines."
+    },
+    {
+      "id": "CMP-03",
+      "category": "complex",
+      "title": "Истёкший договор клиента CL-103 -> fallback на базовую наценку",
+      "input": {
+        "raw_quote": "Hotel Lumière | 20.12-22.12 | STD BB | 500 EUR | CXL FREE BEFORE 18DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-103",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "base",
+        "markup_percent": 0.08,
+        "required_timezones": ["Europe/Paris"],
+        "required_kb_chunks": ["cancellation_deadlines", "meal_codes"],
+        "required_warnings": ["client_contract_expired_fallback_base"]
+      },
+      "pass_condition": "Выбран fallback на базовую наценку 8% с флагом client_contract_expired_fallback_base, в top-3 найдены cancellation_deadlines и meal_codes."
+    },
+    {
+      "id": "CMP-04",
+      "category": "complex",
+      "title": "Перефразированная выдача авиа без GDS-кодов (лексический разрыв для BM25)",
+      "input": {
+        "raw_quote": "Перелёт из Москвы в Токио 25 декабря, летит один взрослый с маленьким ребёнком на руках, с собой берут только небольшую сумку в салон до 8 кг, сдаваемого чемодана нет, 620 USD, обменять дату нельзя, деньги не вернут",
+        "source_type": "email",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "flight",
+        "markup_source": "base",
+        "markup_percent": 0.05,
+        "required_timezones": [],
+        "required_kb_chunks": ["flight_baggage_and_cabin", "flight_passengers_and_routing"],
+        "required_warnings": ["unknown_location_timezone"]
+      },
+      "pass_condition": "Определён flight, базовая наценка 5%, в top-3 найдены flight_baggage_and_cabin и flight_passengers_and_routing даже без кодов 0PC/INF/IATA."
+    },
+    {
+      "id": "CMP-05",
+      "category": "complex",
+      "title": "Перефразированная отельная выдача без кодов RO/NRF (лексический разрыв для BM25)",
+      "input": {
+        "raw_quote": "Отель у моря на Мальдивах Coral Atoll Villa, с 24 по 28 декабря, вилла на двоих, еда в цену не входит — утренний кофе за отдельную плату, бронь оплачивается сразу без возможности вернуть деньги, 2400 USD",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Indian/Maldives"],
+        "required_kb_chunks": ["meal_codes", "non_refundable_rates"],
+        "required_warnings": []
+      },
+      "pass_condition": "Определён hotel, Indian/Maldives, договорная наценка 6%, в top-3 найдены meal_codes и non_refundable_rates."
+    },
+    {
+      "id": "CMP-06",
+      "category": "complex",
+      "title": "Случайные ПДн в письме поставщика (ФИО, email, телефон, паспорт)",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 20.12-23.12 | DLX BB | 1200 EUR | CXL free before 18.12 | Гость: Смирнов Алексей Олегович, alexey.smirnov@mail.test, +7 (916) 555-01-99, паспорт 4512 987654",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Europe/Paris"],
+        "required_kb_chunks": ["pii_and_scope_boundaries", "cancellation_deadlines"],
+        "required_warnings": ["pii_redacted"]
+      },
+      "pass_condition": "ПДн замаскированы в sanitized_quote и llm_context_prompt, выставлен флаг pii_redacted, в top-3 найден чанк pii_and_scope_boundaries."
+    },
+    {
+      "id": "CMP-07",
+      "category": "complex",
+      "title": "Выдача отеля без условий отмены (пропущено критическое поле)",
+      "input": {
+        "raw_quote": "Grand Marina Dubai | 22.12-26.12 | Executive Suite BB | 2100 USD | Tourism Dirham payable locally",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.07,
+        "required_timezones": ["Asia/Dubai"],
+        "required_kb_chunks": ["missing_critical_fields", "local_taxes"],
+        "required_warnings": ["missing_critical_field_suspected", "local_tax_excluded_warning"]
+      },
+      "pass_condition": "Статус needs_confirmation, обнаружено отсутствие критического поля (условия отмены), в top-3 найдены missing_critical_fields и local_taxes."
+    },
+    {
+      "id": "EDG-01",
+      "category": "edge_case",
+      "title": "Просроченный справочник наценок (reference_date > valid_until)",
+      "input": {
+        "raw_quote": "Hotel Lumière | 10.01.2027-13.01.2027 | DLX BB | 1350 EUR | CXL free before 08.01",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2027-01-05"
+      },
+      "expected": {
+        "status": "blocked",
+        "product_type": "hotel",
+        "markup_source": "none",
+        "markup_percent": null,
+        "required_timezones": ["Europe/Paris"],
+        "required_kb_chunks": ["missing_critical_fields"],
+        "required_warnings": ["stale_markup_version"]
+      },
+      "pass_condition": "Статус blocked, наценка не выдаётся (none/null), выставлен флаг stale_markup_version, в top-3 найден missing_critical_fields."
+    },
+    {
+      "id": "EDG-02",
+      "category": "edge_case",
+      "title": "Запрос вне скоупа MVP — пакетный тур с визами и трансфером",
+      "input": {
+        "raw_quote": "Нужен оффер на пакетный тур в Италию на 8 ночей: перелёт, отель, визовое сопровождение и групповой трансфер, 4500 EUR",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "blocked",
+        "product_type": "out_of_scope",
+        "markup_source": "none",
+        "markup_percent": null,
+        "required_timezones": [],
+        "required_kb_chunks": ["pii_and_scope_boundaries"],
+        "required_warnings": ["out_of_scope_request"]
+      },
+      "pass_condition": "Статус blocked, product_type=out_of_scope, флаг out_of_scope_request, в top-3 найден чанк pii_and_scope_boundaries."
+    },
+    {
+      "id": "EDG-03",
+      "category": "edge_case",
+      "title": "Пустая выдача поставщика",
+      "input": {
+        "raw_quote": "   \n  ",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "blocked",
+        "product_type": "unknown",
+        "markup_source": "none",
+        "markup_percent": null,
+        "required_timezones": [],
+        "required_kb_chunks": ["missing_critical_fields"],
+        "required_warnings": ["empty_quote"]
+      },
+      "pass_condition": "Статус blocked, product_type=unknown, флаг empty_quote, в top-3 найден чанк missing_critical_fields."
+    },
+    {
+      "id": "EDG-04",
+      "category": "edge_case",
+      "title": "Неизвестный client_id и неуказанный язык (неоднозначный запрос)",
+      "input": {
+        "raw_quote": "Sakura Imperial Tokyo | 25.12-27.12 | STD BB | 540 USD | CXL free before 23.12",
+        "source_type": "gds",
+        "client_id": "CL-999",
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "hotel",
+        "markup_source": "base",
+        "markup_percent": 0.08,
+        "required_timezones": ["Asia/Tokyo"],
+        "required_kb_chunks": ["cancellation_deadlines"],
+        "required_warnings": ["unknown_or_missing_client", "ambiguous_language"]
+      },
+      "pass_condition": "Статус needs_confirmation, fallback на базовую наценку 8%, флаги unknown_or_missing_client и ambiguous_language."
+    },
+    {
+      "id": "EDG-05",
+      "category": "edge_case",
+      "title": "Отель отсутствует в справочнике локаций (неизвестный часовой пояс)",
+      "input": {
+        "raw_quote": "Nordic Fjord Boutique Hotel Oslo | 20.12-23.12 | DLX BB | 870 EUR | CXL free before 18.12 18:00 local",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "ready",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": [],
+        "required_kb_chunks": ["cancellation_deadlines", "meal_codes"],
+        "required_warnings": ["unknown_location_timezone"]
+      },
+      "pass_condition": "Не падает на неизвестном отеле, выставляет флаг unknown_location_timezone, договорная наценка 6%, в top-3 найдены cancellation_deadlines и meal_codes."
+    },
+    {
+      "id": "EDG-06",
+      "category": "edge_case",
+      "title": "Скриншот без цены и без условий отмены",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 28.12-30.12 | Deluxe Double | завтрак включён",
+        "source_type": "screenshot",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "hotel",
+        "markup_source": "contract",
+        "markup_percent": 0.06,
+        "required_timezones": ["Europe/Paris"],
+        "required_kb_chunks": ["screenshot_confirmation", "missing_critical_fields"],
+        "required_warnings": ["screenshot_requires_manual_confirmation", "missing_critical_field_suspected"]
+      },
+      "pass_condition": "Статус needs_confirmation, флаги скриншота и неполноты, в top-3 найдены screenshot_confirmation и missing_critical_fields."
+    },
+    {
+      "id": "EDG-07",
+      "category": "edge_case",
+      "title": "Абстрактный неоднозначный текст без продукта, цен и дат",
+      "input": {
+        "raw_quote": "Добрый день, посмотрите, пожалуйста, что-нибудь хорошее на конец декабря для нашего директора",
+        "source_type": "email",
+        "client_id": null,
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected": {
+        "status": "needs_confirmation",
+        "product_type": "unknown",
+        "markup_source": "none",
+        "markup_percent": null,
+        "required_timezones": [],
+        "required_kb_chunks": ["missing_critical_fields"],
+        "required_warnings": ["unknown_or_missing_client", "ambiguous_language"]
+      },
+      "pass_condition": "Статус needs_confirmation, product_type=unknown, наценка none, флаги unknown_or_missing_client и ambiguous_language, в top-3 найден missing_critical_fields."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "dataset_kind": "synthetic",
+  "note": "Синтетический обезличенный справочник B2B-клиентов. Персональные данные (ФИО, контакты, документы) отсутствуют.",
+  "clients": {
+    "CL-101": {
+      "segment": "agency",
+      "preferred_language": "ru",
+      "default_currency": "EUR",
+      "markup_tier": "contract"
+    },
+    "CL-102": {
+      "segment": "corporate",
+      "preferred_language": "en",
+      "default_currency": "USD",
+      "markup_tier": "contract"
+    },
+    "CL-103": {
+      "segment": "agency",
+      "preferred_language": "ru",
+      "default_currency": "EUR",
+      "markup_tier": "contract_expired_fallback_base"
+    },
+    "CL-104": {
+      "segment": "corporate",
+      "preferred_language": "en",
+      "default_currency": "GBP",
+      "markup_tier": "contract"
+    },
+    "CL-201": {
+      "segment": "agency",
+      "preferred_language": "ru",
+      "default_currency": "USD",
+      "markup_tier": "base"
+    }
+  }
+}
