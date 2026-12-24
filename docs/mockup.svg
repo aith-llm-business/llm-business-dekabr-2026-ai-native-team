@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="680" fill="#f3f4f6"/>
+
+  <!-- header -->
+  <rect width="1100" height="56" fill="#1f2937"/>
+  <text x="24" y="35" font-size="20" font-weight="700" fill="#ffffff">Offer Copilot</text>
+  <text x="170" y="35" font-size="14" fill="#9ca3af">Новый оффер · Отель · Париж</text>
+  <text x="1076" y="35" font-size="13" fill="#9ca3af" text-anchor="end">Менеджер: демо-пользователь · данные синтетические</text>
+
+  <!-- column 1 -->
+  <rect x="24" y="76" width="330" height="470" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="44" y="108" font-size="16" font-weight="700" fill="#111827">1. Выдача поставщика</text>
+  <text x="44" y="130" font-size="12" fill="#6b7280">Вставьте текст GDS, письмо или скриншот</text>
+  <rect x="44" y="146" width="62" height="28" rx="6" fill="#2563eb"/>
+  <text x="75" y="165" font-size="12" fill="#ffffff" text-anchor="middle">Текст</text>
+  <rect x="112" y="146" width="62" height="28" rx="6" fill="#e5e7eb"/>
+  <text x="143" y="165" font-size="12" fill="#374151" text-anchor="middle">Письмо</text>
+  <rect x="180" y="146" width="90" height="28" rx="6" fill="#e5e7eb"/>
+  <text x="225" y="165" font-size="12" fill="#374151" text-anchor="middle">Скриншот</text>
+
+  <rect x="44" y="188" width="290" height="250" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <g font-size="13" fill="#111827" font-family="Consolas, monospace">
+    <text x="58" y="214">Hotel Lumière, Париж</text>
+    <text x="58" y="238">12–15.12, 2 взрослых</text>
+    <text x="58" y="262">Deluxe Double, BB</text>
+    <text x="58" y="286">450 EUR за ночь</text>
+    <text x="58" y="310">Отмена: штраф 1 ночь,</text>
+    <text x="58" y="334">бесплатно до 10.12</text>
+    <text x="58" y="358">(18:00 по Парижу)</text>
+  </g>
+  <text x="58" y="418" font-size="11" fill="#9ca3af">+ добавить ещё выдачу (до 3 вариантов)</text>
+
+  <rect x="44" y="456" width="290" height="40" rx="8" fill="#2563eb"/>
+  <text x="189" y="481" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Разобрать выдачу</text>
+  <text x="189" y="520" font-size="11" fill="#6b7280" text-anchor="middle">ИИ достаёт поля · код считает цену</text>
+
+  <!-- column 2 -->
+  <rect x="374" y="76" width="350" height="470" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="394" y="108" font-size="16" font-weight="700" fill="#111827">2. Поля и сверка с источником</text>
+  <text x="394" y="130" font-size="12" fill="#6b7280">ИИ извлёк, код сверил с выдачей</text>
+
+  <g font-size="13">
+    <line x1="394" y1="146" x2="704" y2="146" stroke="#e5e7eb"/>
+    <text x="394" y="170" fill="#6b7280">Отель</text>
+    <text x="474" y="170" fill="#111827">Hotel Lumière, Париж</text>
+    <circle cx="690" cy="165" r="9" fill="#16a34a"/><text x="690" y="170" font-size="12" fill="#fff" text-anchor="middle">✓</text>
+
+    <line x1="394" y1="184" x2="704" y2="184" stroke="#f3f4f6"/>
+    <text x="394" y="208" fill="#6b7280">Даты</text>
+    <text x="474" y="208" fill="#111827">12.12–15.12 · 3 ночи</text>
+    <circle cx="690" cy="203" r="9" fill="#16a34a"/><text x="690" y="208" font-size="12" fill="#fff" text-anchor="middle">✓</text>
+
+    <line x1="394" y1="222" x2="704" y2="222" stroke="#f3f4f6"/>
+    <text x="394" y="246" fill="#6b7280">Номер</text>
+    <text x="474" y="246" fill="#111827">Deluxe Double</text>
+    <circle cx="690" cy="241" r="9" fill="#16a34a"/><text x="690" y="246" font-size="12" fill="#fff" text-anchor="middle">✓</text>
+
+    <line x1="394" y1="260" x2="704" y2="260" stroke="#f3f4f6"/>
+    <text x="394" y="284" fill="#6b7280">Питание</text>
+    <text x="474" y="284" fill="#111827">Завтрак (BB)</text>
+    <circle cx="690" cy="279" r="9" fill="#16a34a"/><text x="690" y="284" font-size="12" fill="#fff" text-anchor="middle">✓</text>
+
+    <line x1="394" y1="298" x2="704" y2="298" stroke="#f3f4f6"/>
+    <text x="394" y="322" fill="#6b7280">Тариф</text>
+    <text x="474" y="322" fill="#111827">450 EUR / ночь</text>
+    <circle cx="690" cy="317" r="9" fill="#16a34a"/><text x="690" y="322" font-size="12" fill="#fff" text-anchor="middle">✓</text>
+  </g>
+
+  <!-- mismatch row -->
+  <rect x="386" y="336" width="326" height="80" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="394" y="360" font-size="13" fill="#6b7280">Отмена</text>
+  <text x="474" y="360" font-size="13" fill="#111827">бесплатно до 10.12, 18:00</text>
+  <circle cx="690" cy="355" r="9" fill="#dc2626"/><text x="690" y="360" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">!</text>
+  <text x="474" y="382" font-size="12" font-weight="600" fill="#b91c1c">Расхождение с текстом оффера:</text>
+  <text x="474" y="400" font-size="12" fill="#b91c1c">там «бесплатная отмена до 12.12»</text>
+
+  <rect x="386" y="428" width="326" height="96" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="400" y="452" font-size="12" font-weight="600" fill="#1e40af">Цена (считает код, не ИИ)</text>
+  <text x="400" y="476" font-size="14" fill="#111827" font-family="Consolas, monospace">450 × 3 ночи × 1,08</text>
+  <text x="400" y="504" font-size="18" font-weight="700" fill="#111827">= 1 458 EUR</text>
+  <text x="700" y="504" font-size="11" fill="#6b7280" text-anchor="end">справочник наценок v. 2026-12</text>
+
+  <!-- column 3 -->
+  <rect x="744" y="76" width="332" height="470" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="764" y="108" font-size="16" font-weight="700" fill="#111827">3. Текст оффера</text>
+  <text x="764" y="130" font-size="12" fill="#6b7280">Черновик для клиента</text>
+  <rect x="764" y="146" width="48" height="28" rx="6" fill="#2563eb"/>
+  <text x="788" y="165" font-size="12" fill="#ffffff" text-anchor="middle">RU</text>
+  <rect x="818" y="146" width="48" height="28" rx="6" fill="#e5e7eb"/>
+  <text x="842" y="165" font-size="12" fill="#374151" text-anchor="middle">EN</text>
+
+  <rect x="764" y="188" width="292" height="250" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <g font-size="13" fill="#111827">
+    <text x="778" y="214">Добрый день!</text>
+    <text x="778" y="238">Предлагаем Hotel Lumière в центре</text>
+    <text x="778" y="258">Парижа: просторный номер Deluxe</text>
+    <text x="778" y="278">Double, завтрак включён.</text>
+    <text x="778" y="308" fill="#6b7280">Цена: 1 458 EUR за 3 ночи</text>
+    <text x="778" y="328" fill="#6b7280">Даты: 12–15.12.2026</text>
+  </g>
+  <rect x="772" y="346" width="276" height="26" rx="4" fill="#fee2e2"/>
+  <text x="778" y="364" font-size="13" fill="#b91c1c">Бесплатная отмена до 12.12</text>
+  <text x="778" y="398" font-size="11" fill="#9ca3af">Цену, даты и отмену подставляет шаблон;</text>
+  <text x="778" y="414" font-size="11" fill="#9ca3af">ИИ пишет только вступление и описание</text>
+
+  <rect x="764" y="456" width="292" height="40" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="910" y="481" font-size="14" font-weight="600" fill="#2563eb" text-anchor="middle">Исправить поле «Отмена»</text>
+
+  <!-- status bar -->
+  <rect x="24" y="566" width="1052" height="90" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="44" y="590" width="360" height="42" rx="21" fill="#fee2e2"/>
+  <circle cx="68" cy="611" r="9" fill="#dc2626"/><text x="68" y="616" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">!</text>
+  <text x="86" y="616" font-size="14" font-weight="600" fill="#b91c1c">Статус: не готов к отправке</text>
+  <text x="424" y="607" font-size="12" fill="#6b7280">Есть расхождение в критическом поле. Менеджер правит</text>
+  <text x="424" y="626" font-size="12" fill="#6b7280">его и проверяет заново. После этого статус станет «готов».</text>
+
+  <rect x="800" y="592" width="120" height="40" rx="8" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="860" y="617" font-size="14" fill="#374151" text-anchor="middle">Править</text>
+  <rect x="932" y="592" width="124" height="40" rx="8" fill="#d1d5db"/>
+  <text x="994" y="617" font-size="14" fill="#6b7280" text-anchor="middle">В чат клиенту</text>
+  <text x="994" y="648" font-size="11" fill="#9ca3af" text-anchor="middle">доступно после проверки</text>
+</svg>
