@@ -16,7 +16,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/context_assembly"]
+packages = ["src/context_assembly", "src/offer_pipeline"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
