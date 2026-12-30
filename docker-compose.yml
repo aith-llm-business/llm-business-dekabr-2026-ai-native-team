@@ -1,0 +1,9 @@
+services:
+  offer-copilot:
+    build: .
+    container_name: offer-copilot
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8110:8000"

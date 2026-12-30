@@ -8,15 +8,19 @@ version = "0.1.0"
 description = "Offer Copilot — сборка контекста для LLM при подготовке B2B-офферов по отелям и авиабилетам"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.0",
     "pytest>=8.3.0",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/context_assembly", "src/offer_pipeline"]
+packages = ["src/context_assembly", "src/offer_pipeline", "src/offer_web"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

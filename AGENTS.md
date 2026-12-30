@@ -58,17 +58,21 @@
 
 - Ключевые файлы и каталоги:
   - `README.md`, `AGENTS.md`, `docs/mockup.svg` — описание задачи, правил и макет (Чекпоинт 1);
+  - `SPEC.md` — спецификация MVP, сценарии, требования и проверяемые условия приёмки (Чекпоинт 4);
   - `docs/checkpoint-2-context-assembly.md` — архитектура сборки контекста, источники, метрики и выводы (Чекпоинт 2);
   - `docs/checkpoint-3-economics.md`, `docs/cp3-cost-comparison.svg` — экономика LLM-пайплайна, сравнение API и собственного сервера, график (Чекпоинт 3);
+  - `docs/checkpoint-4-mvp-and-e2e.md` — описание веб-MVP, инструкция проверки и итоги E2E-оценки (Чекпоинт 4);
   - `src/context_assembly/` — компонент сборки контекста (`assembler.py`, `bm25.py`, `stores.py`, `pii.py`, `models.py`, `cli.py`);
   - `src/offer_pipeline/` — пайплайн Offer Copilot и клиент телеметрии LLM (`pipeline.py`, `llm_client.py`, `pricing_and_verify.py`, `models.py`);
+  - `src/offer_web/` — FastAPI веб-MVP и 3-колоночный интерфейс (`app.py`, `static/index.html`);
   - `data/synthetic/` — синтетические справочники (`markups.json`, `clients.json`, `locations.json`) и база знаний поставщиков (`suppliers_kb/*.md`);
-  - `eval/` — тестовый набор (`golden_set.json`), замеры ЧП 2 (`run_eval.py`, `results.json`, `report.md`) и ЧП 3 (`cp3_config.json`, `cp3_run_benchmark.py`, `cp3_runs.jsonl`, `cp3_analyze.py`, `cp3_summary.json`, `cp3_report.md`);
-  - `tests/` — автотесты (`test_context_assembly.py`, `test_offer_pipeline.py`).
+  - `eval/` — тестовые наборы и замеры ЧП 2 (`golden_set.json`, `run_eval.py`, `report.md`), ЧП 3 (`cp3_*`) и ЧП 4 (`e2e_golden_set.json`, `cp4_e2e_eval.py`, `e2e_results.jsonl`, `e2e_summary.json`, `e2e_report.md`);
+  - `tests/` — автотесты (`test_context_assembly.py`, `test_offer_pipeline.py`, `test_offer_web.py`).
 - Проверки, которые нужно запускать перед сдачей изменения:
   - `uv run pytest -v`
   - `uv run python -m eval.run_eval`
   - `uv run python -m eval.cp3_analyze`
+  - `uv run python -m eval.cp4_e2e_eval`
 - Инструкции по локальному запуску поддерживайте в [README.md](README.md).
 - Храните ключи и токены в локальном `.env`. В `.env.example` указывайте имена переменных и безопасные значения для примера. Файлы `.env` не коммитьте.
 - Работаем через ветки и pull request, в `main` напрямую не коммитим.

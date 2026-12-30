@@ -168,6 +168,16 @@
 
 ![Сравнение полных расходов в месяц: API vs свой сервер](docs/cp3-cost-comparison.svg)
 
+## Чекпоинт 4: спецификация, веб-MVP и E2E-оценка
+
+- **Развёрнутый веб-прототип MVP:** **https://offer-copilot.sedilevis.ru** (FastAPI + 3-колоночный UI по макету `docs/mockup.svg`, 8 синтетических пресетов в 1 клик, ручная правка/подтверждение скриншотов и журнал вызовов).
+- **Спецификация и условия приёмки:** [`SPEC.md`](SPEC.md) (по шаблону Семинара 7: цель, границы, 8 сценариев, требования `FR-01..FR-12`, проверяемые критерии `AC-01..AC-08`).
+- **E2E-оценка всего пайплайна (`amazon/nova-lite-v1`, 24 кейса, замер):** [`docs/checkpoint-4-mvp-and-e2e.md`](docs/checkpoint-4-mvp-and-e2e.md), [`eval/e2e_report.md`](eval/e2e_report.md):
+  - **End-to-End Task Success Rate (E2E TSR):** `95.8%` (`23/24`)
+  - **Critical Error Rate (CER):** `0.0%` (`0/24`)
+  - **Exact Price Accuracy:** `94.7%` (`18/19`)
+  - **Guardrail Pass Rate:** `100.0%` (`10/10`)
+
 ## Локальный запуск
 
 Инструменты: Python `3.12+` и менеджер окружений [`uv`](https://docs.astral.sh/uv/). Для запуска компонента сборки контекста и воспроизведения замера Чекпоинта 2 внешние API-ключи не требуются.
@@ -185,11 +195,18 @@ uv run python -m eval.run_eval
 # 4. Пересчёт квантилей, экономики и графика ЧП 3 по сохранённому журналу (без ключа API)
 uv run python -m eval.cp3_analyze
 
-# 5. Демонстрация входа и собранного контекста для LLM
+# 5. Пересчёт E2E-метрик ЧП 4 по сохранённым прогонам (без ключа API)
+uv run python -m eval.cp4_e2e_eval
+
+# 6. Локальный запуск веб-MVP (http://127.0.0.1:8000)
+uv run uvicorn offer_web.app:app --port 8000
+
+# 7. Демонстрация CLI сборки контекста для LLM
 uv run python -m context_assembly.cli
 
-# 6. Повторный живой прогон ЧП 3 по API (требует DISPUTA_LLM_API_KEY в локальном .env)
+# 8. Повторный живой прогон ЧП 3 / ЧП 4 по API (требует DISPUTA_LLM_API_KEY в локальном .env)
 uv run python -m eval.cp3_run_benchmark
+uv run python -m eval.cp4_e2e_eval --run
 ```
 
 Если запускаете живой прогон через шлюз Disputa или OpenRouter, скопируйте `.env.example` в `.env` командой `cp .env.example .env` и укажите `DISPUTA_LLM_API_KEY` (или `OPENROUTER_API_KEY`) в локальном `.env`.

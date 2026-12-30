@@ -2,12 +2,27 @@ from __future__ import annotations
 
 import json
 import time
+from dataclasses import dataclass
 
-from context_assembly import ContextAssembler, ContextRequest
+from context_assembly import AssembledContext, ContextAssembler, ContextRequest
 
 from .llm_client import LLMClient
 from .models import CallTrace, ModelTariff, PipelineRunTrace
-from .pricing_and_verify import compute_price_and_render, extract_json_object
+from .pricing_and_verify import OfferPricingAndCheck, compute_price_and_render, extract_json_object
+
+
+@dataclass(frozen=True)
+class OfferResult:
+    """Полный результат работы пайплайна Offer Copilot (для веб-MVP и E2E-оценки)."""
+
+    context: AssembledContext
+    extracted_fields: dict[str, object] | None
+    free_text: str
+    pricing: OfferPricingAndCheck | None
+    rendered_output: str
+    ready_to_send: bool
+    blocking_issues: list[str]
+    trace: PipelineRunTrace
 
 _EXTRACTION_SYSTEM_PROMPT = (
     "Ты модуль извлечения полей Offer Copilot. "
@@ -60,6 +75,21 @@ class OfferPipeline:
         request: ContextRequest,
         tariff: ModelTariff,
     ) -> PipelineRunTrace:
+        return self.run_offer(
+            case_id=case_id,
+            category=category,
+            request=request,
+            tariff=tariff,
+        ).trace
+
+    def run_offer(
+        self,
+        *,
+        case_id: str,
+        category: str,
+        request: ContextRequest,
+        tariff: ModelTariff,
+    ) -> OfferResult:
         run_started = time.perf_counter()
 
         ctx_started = time.perf_counter()
@@ -100,7 +130,7 @@ class OfferPipeline:
                 if solved
                 else "failed_to_generate_clarification"
             )
-            return self._build_trace(
+            run_trace = self._build_trace(
                 case_id=case_id,
                 category=category,
                 tariff=tariff,
@@ -116,6 +146,16 @@ class OfferPipeline:
                 verification_status="blocked_or_clarification_requested",
                 verification_issues=list(context.warnings),
                 output_preview=(clarification_text or "")[:300],
+            )
+            return OfferResult(
+                context=context,
+                extracted_fields=None,
+                free_text=clarification_text or "",
+                pricing=None,
+                rendered_output=clarification_text or "Запрос заблокирован: требуется уточнение данных.",
+                ready_to_send=False,
+                blocking_issues=list(context.warnings),
+                trace=run_trace,
             )
 
         # Сценарий B: отель или авиа -> шаг 1 (LLM JSON extraction), шаг 2 (LLM free text), код (цена + сверка)
@@ -136,7 +176,7 @@ class OfferPipeline:
                 break
 
         if extracted is None:
-            return self._build_trace(
+            run_trace = self._build_trace(
                 case_id=case_id,
                 category=category,
                 tariff=tariff,
@@ -152,6 +192,16 @@ class OfferPipeline:
                 verification_status="extraction_failed",
                 verification_issues=["invalid_or_empty_extraction_json"],
                 output_preview="",
+            )
+            return OfferResult(
+                context=context,
+                extracted_fields=None,
+                free_text="",
+                pricing=None,
+                rendered_output="Не удалось извлечь поля из выдачи (сбой LLM). Проверьте журнал вызовов.",
+                ready_to_send=False,
+                blocking_issues=["invalid_or_empty_extraction_json"],
+                trace=run_trace,
             )
 
         target_lang = context.resolved_language or "ru"
@@ -184,7 +234,7 @@ class OfferPipeline:
                 break
 
         if free_text is None:
-            return self._build_trace(
+            run_trace = self._build_trace(
                 case_id=case_id,
                 category=category,
                 tariff=tariff,
@@ -201,6 +251,16 @@ class OfferPipeline:
                 verification_issues=["empty_or_failed_free_text"],
                 output_preview="",
             )
+            return OfferResult(
+                context=context,
+                extracted_fields=extracted,
+                free_text="",
+                pricing=None,
+                rendered_output="Не удалось сформировать текст оффера (сбой LLM). Проверьте журнал вызовов.",
+                ready_to_send=False,
+                blocking_issues=["empty_or_failed_free_text"],
+                trace=run_trace,
+            )
 
         priced = compute_price_and_render(
             context=context,
@@ -216,7 +276,7 @@ class OfferPipeline:
             else f"verification_failed:{','.join(priced.verification_issues)}"
         )
 
-        return self._build_trace(
+        run_trace = self._build_trace(
             case_id=case_id,
             category=category,
             tariff=tariff,
@@ -232,6 +292,16 @@ class OfferPipeline:
             verification_status=priced.verification_status,
             verification_issues=priced.verification_issues,
             output_preview=priced.rendered_offer[:300],
+        )
+        return OfferResult(
+            context=context,
+            extracted_fields=extracted,
+            free_text=free_text,
+            pricing=priced,
+            rendered_output=priced.rendered_offer,
+            ready_to_send=priced.ready_to_send,
+            blocking_issues=list(priced.verification_issues),
+            trace=run_trace,
         )
 
     def _build_trace(

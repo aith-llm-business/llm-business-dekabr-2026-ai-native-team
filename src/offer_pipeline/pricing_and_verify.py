@@ -8,15 +8,28 @@ from context_assembly.models import AssembledContext
 
 _JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL | re.IGNORECASE)
 _PRICE_MENTION_RE = re.compile(r"\b\d[\d\s.,]*\s*(?:EUR|USD|GBP|RUB|CHF|₽|\$|€|£)\b", re.IGNORECASE)
+_FREE_CXL_LEAK_RE = re.compile(
+    r"\b(?:free\s+cancell?ation|бесплатн\w*\s+отмен\w*|отмена\s+без\s+штраф\w*)\b",
+    re.IGNORECASE,
+)
+_NON_REF_POLICY_RE = re.compile(
+    r"\b(?:non-?ref|nrf|non-?refundable|невозврат\w*|100%\s*penalty|без\s+возврата)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
 class OfferPricingAndCheck:
     """Результат детерминированного расчёта цены, шаблона и автосверки (код, не LLM)."""
 
+    base_total: float | None
+    markup_percent: float | None
+    manual_discount_percent: float
     client_price: float | None
     currency: str | None
+    formula: str | None
     verification_status: str
+    ready_to_send: bool
     verification_issues: list[str]
     rendered_offer: str
 
@@ -73,6 +86,10 @@ def compute_price_and_render(
     context: AssembledContext,
     extracted: dict[str, object],
     free_text: str,
+    screenshot_confirmed: bool = False,
+    conflict_resolved: bool = False,
+    manual_discount_percent: float = 0.0,
+    manual_discount_reason: str | None = None,
 ) -> OfferPricingAndCheck:
     """Выполняет детерминированный расчёт цены, подстановку шаблона и автосверку по AGENTS.md."""
     issues: list[str] = []
@@ -83,14 +100,29 @@ def compute_price_and_render(
     currency_raw = extracted.get("currency")
     currency = str(currency_raw).upper().strip() if currency_raw else None
 
+    if manual_discount_percent > 0 and not (manual_discount_reason and manual_discount_reason.strip()):
+        issues.append("manual_discount_missing_reason")
+
+    base_total: float | None = None
     client_price: float | None = None
-    if context.markup.status != "valid" or context.markup.percent is None:
+    formula: str | None = None
+    markup_pct = context.markup.percent
+
+    if context.markup.status != "valid" or markup_pct is None:
         issues.append("markup_unavailable_or_expired")
     elif net_price is None:
         issues.append("missing_net_price")
     else:
-        base_total = net_price * nights if (price_basis == "per_night" and nights and nights > 0) else net_price
-        client_price = round(base_total * (1.0 + context.markup.percent), 2)
+        if price_basis == "per_night" and nights and nights > 0:
+            base_total = round(net_price * nights, 2)
+            base_expr = f"{net_price:g} × {nights} н."
+        else:
+            base_total = round(net_price, 2)
+            base_expr = f"{net_price:g}"
+        effective_multiplier = 1.0 + markup_pct - (manual_discount_percent / 100.0)
+        client_price = round(base_total * effective_multiplier, 2)
+        disc_part = f" − скидка {manual_discount_percent:g}%" if manual_discount_percent > 0 else ""
+        formula = f"{base_expr} × (1 + {markup_pct * 100:g}%{disc_part}) = {client_price:.2f} {currency or ''}".strip()
 
     dates = extracted.get("dates")
     cancellation = extracted.get("cancellation_policy")
@@ -103,18 +135,29 @@ def compute_price_and_render(
     if not tariff_or_meal:
         issues.append("missing_tariff_or_meal")
 
-    if "screenshot_requires_manual_confirmation" in context.warnings:
+    if "screenshot_requires_manual_confirmation" in context.warnings and not screenshot_confirmed:
         issues.append("screenshot_requires_manual_confirmation")
-    if "cancellation_conflict_detected" in context.warnings:
+    if "cancellation_conflict_detected" in context.warnings and not conflict_resolved:
         issues.append("cancellation_conflict_detected")
-    if "strikethrough_price_detected" in context.warnings:
+    if "strikethrough_price_detected" in context.warnings and not screenshot_confirmed:
         issues.append("strikethrough_price_detected")
+    if "ambiguous_language" in context.warnings and not context.resolved_language:
+        issues.append("ambiguous_language")
 
-    # Проверяем, что LLM не нарушил границу и не вставил цену в свободную часть
+    # Проверяем, что LLM не нарушил границу и не вставил цену или обещание отмены в свободную часть
     if _PRICE_MENTION_RE.search(free_text):
         issues.append("llm_free_text_mentioned_price")
+    if _FREE_CXL_LEAK_RE.search(free_text):
+        issues.append("llm_free_text_mentioned_cancellation")
 
-    verification_status = "ready_for_manager_review" if not issues else "needs_manager_confirmation"
+    # Проверяем противоречие в самом поле отмены (NON-REF + free cancellation)
+    cxl_str = str(cancellation or "")
+    if _NON_REF_POLICY_RE.search(cxl_str) and _FREE_CXL_LEAK_RE.search(cxl_str):
+        if "cancellation_conflict_detected" not in issues:
+            issues.append("cancellation_conflict_detected")
+
+    ready_to_send = len(issues) == 0 and context.status != "blocked"
+    verification_status = "ready_for_manager_review" if ready_to_send else "needs_manager_confirmation"
 
     lang = context.resolved_language or "ru"
     price_str = f"{client_price:.2f} {currency or ''}".strip() if client_price is not None else "требует расчёта"
@@ -139,9 +182,14 @@ def compute_price_and_render(
 
     rendered = f"{free_text.strip()}\n\n{template_block}"
     return OfferPricingAndCheck(
+        base_total=base_total,
+        markup_percent=markup_pct,
+        manual_discount_percent=manual_discount_percent,
         client_price=client_price,
         currency=currency,
+        formula=formula,
         verification_status=verification_status,
+        ready_to_send=ready_to_send,
         verification_issues=issues,
         rendered_offer=rendered,
     )

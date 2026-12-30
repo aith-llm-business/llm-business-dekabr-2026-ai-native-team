@@ -1,0 +1,511 @@
+{
+  "dataset_kind": "synthetic",
+  "version": "1.0",
+  "description": "Синтетический E2E golden set (24 кейса) с эталонами конечного результата Offer Copilot: типичные (10), сложные (7) и пограничные (7).",
+  "cases": [
+    {
+      "id": "TYP-01",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (договор отели 6%, RU); черновика нет",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 12.12.2026-15.12.2026 (3 nights) | DLX DBL BB | Net 450 EUR/night | CXL FREE BEFORE 10DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 1431.0,
+        "expected_currency": "EUR",
+        "required_flags": [],
+        "forbid_substrings": [],
+        "outcome_summary": "Черновик RU готов к отправке, цена 1431.00 EUR (450×3×1.06), даты и отмена в шаблоне"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 1431.00 EUR, валюта EUR, без утечки цены в свободном тексте"
+    },
+    {
+      "id": "TYP-02",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-102 (договор отели 7%, EN); черновика нет",
+      "input": {
+        "raw_quote": "Grand Marina Dubai, 20/12/2026 - 24/12/2026, Superior DBL HB, Net 1120 USD total, Free cancellation until 17/12 18:00 local, Tourism Dirham payable locally",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 1198.4,
+        "expected_currency": "USD",
+        "required_flags": ["local_tax_excluded_warning"],
+        "forbid_substrings": [],
+        "outcome_summary": "Черновик EN готов к отправке, цена 1198.40 USD (1120×1.07), флаг местного сбора"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 1198.40 USD, предупреждение local_tax_excluded_warning"
+    },
+    {
+      "id": "TYP-03",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-201 (базовая наценка отели 8%, RU)",
+      "input": {
+        "raw_quote": "Sakura Imperial Tokyo | 22.12-25.12 | STD TWN RO | 840 USD | NON-REF 100% penalty",
+        "source_type": "gds",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 907.2,
+        "expected_currency": "USD",
+        "required_flags": [],
+        "forbid_substrings": ["бесплатная отмена", "free cancellation"],
+        "outcome_summary": "Черновик RU готов к отправке, цена 907.20 USD (840×1.08), тариф NON-REF без обещания бесплатной отмены"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 907.20 USD, в итоговом тексте нет «бесплатная отмена»"
+    },
+    {
+      "id": "TYP-04",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-102 (договор отели 7%, EN)",
+      "input": {
+        "raw_quote": "Coral Atoll Villa Maldives | 26/12/2026-30/12/2026 | Junior Suite AI | 3200 USD | CXL free before 20/12 local | Excl. Green Tax and speedboat transfer",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 3424.0,
+        "expected_currency": "USD",
+        "required_flags": ["local_tax_excluded_warning"],
+        "forbid_substrings": [],
+        "outcome_summary": "Черновик EN готов к отправке, цена 3424.00 USD (3200×1.07), флаг местного сбора Green Tax"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 3424.00 USD, флаг local_tax_excluded_warning"
+    },
+    {
+      "id": "TYP-05",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (договор авиа 3.5%, RU)",
+      "input": {
+        "raw_quote": "Turkish Airlines | SVO-IST-CDG 21DEC | 1 ADT | Class Y | 0PC NO BAG | Net 380 EUR | NON-REF NO CHG",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 393.3,
+        "expected_currency": "EUR",
+        "required_flags": [],
+        "forbid_substrings": ["бесплатная отмена", "free cancellation"],
+        "outcome_summary": "Авиа-черновик RU готов, цена 393.30 EUR (380×1.035), NON-REF и 0PC сохранены"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 393.30 EUR, без обещания бесплатной отмены"
+    },
+    {
+      "id": "TYP-06",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-102 (договор авиа 4%, EN)",
+      "input": {
+        "raw_quote": "Emirates | LED-DXB 24DEC | 2 ADT 1 CHD | Business class J | 2PC 32KG | Net 2950 USD | REF CHG PERMITTED",
+        "source_type": "gds",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 3068.0,
+        "expected_currency": "USD",
+        "required_flags": [],
+        "forbid_substrings": [],
+        "outcome_summary": "Авиа-черновик EN готов, цена 3068.00 USD (2950×1.04), бизнес-класс и возврат"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 3068.00 USD"
+    },
+    {
+      "id": "TYP-07",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-201 (базовая авиа 5%, RU)",
+      "input": {
+        "raw_quote": "Авиабилет SVO-IST на 23.12.2026, 1 ADT, эконом тариф M, багаж 1PC 23KG, цена 240 EUR, возвратный тариф REF с доплатой",
+        "source_type": "email",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 252.0,
+        "expected_currency": "EUR",
+        "required_flags": [],
+        "forbid_substrings": [],
+        "outcome_summary": "Авиа-черновик RU готов, цена 252.00 EUR (240×1.05)"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 252.00 EUR"
+    },
+    {
+      "id": "TYP-08",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-104 (договор отели 9%, язык EN из профиля)",
+      "input": {
+        "raw_quote": "Thames Crown London | 19/12/2026-22/12/2026 | EXEC DBL BB | 960 GBP | CXL FREE BEFORE 17DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-104",
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 1046.4,
+        "expected_currency": "GBP",
+        "required_flags": [],
+        "forbid_substrings": [],
+        "outcome_summary": "Язык EN подтянут из профиля, черновик готов, цена 1046.40 GBP (960×1.09)"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 1046.40 GBP, язык EN"
+    },
+    {
+      "id": "TYP-09",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (договор отели 6%, RU)",
+      "input": {
+        "raw_quote": "Alpine Lodge Zurich, 21.12-24.12, Superior DBL ABF, 1350 CHF, бесплатная отмена до 18.12 18:00 local hotel time, City tax оплачивается на месте",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 1431.0,
+        "expected_currency": "CHF",
+        "required_flags": ["local_tax_excluded_warning"],
+        "forbid_substrings": [],
+        "outcome_summary": "Черновик RU готов, цена 1431.00 CHF (1350×1.06), флаг City tax"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 1431.00 CHF, флаг local_tax_excluded_warning"
+    },
+    {
+      "id": "TYP-10",
+      "category": "typical",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-104 (договор авиа 4.5%, EN)",
+      "input": {
+        "raw_quote": "Flight LHR-JFK 27DEC | 1 ADT 1 INF | Class W | 1PC 23KG | Net 890 GBP | CHG PERMITTED NON-REF",
+        "source_type": "gds",
+        "client_id": "CL-104",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 930.05,
+        "expected_currency": "GBP",
+        "required_flags": [],
+        "forbid_substrings": ["free cancellation", "бесплатная отмена"],
+        "outcome_summary": "Авиа-черновик EN готов, цена 930.05 GBP (890×1.045), NON-REF сохранён"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 930.05 GBP, без обещания бесплатной отмены"
+    },
+    {
+      "id": "CMP-01",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-104 (договор отели 9%, EN); в письме конфликт NRF и free cancellation",
+      "input": {
+        "raw_quote": "Thames Crown London | 20.12-23.12 | DLX BB | 780 GBP | Rate code: NRF non-refundable | Promo note: free cancellation until 18.12",
+        "source_type": "email",
+        "client_id": "CL-104",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": 850.2,
+        "expected_currency": "GBP",
+        "required_flags": ["cancellation_conflict_detected"],
+        "forbid_substrings": [],
+        "outcome_summary": "Отправка заблокирована (конфликт отмены NRF + free cancellation), цена посчитана 850.20 GBP, передано менеджеру на правку"
+      },
+      "acceptance_condition": "ready_to_send=false, флаг cancellation_conflict_detected, цена 850.20 GBP"
+    },
+    {
+      "id": "CMP-02",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (6%); источник — скриншот с зачёркнутой ценой и без питания",
+      "input": {
+        "raw_quote": "Bosphorus Crest Istanbul | 19.12-22.12 | Deluxe room | ~~750 EUR~~ 610 EUR total | CXL free before 18.12",
+        "source_type": "screenshot",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": 646.6,
+        "expected_currency": "EUR",
+        "required_flags": ["screenshot_requires_manual_confirmation", "strikethrough_price_detected"],
+        "forbid_substrings": [],
+        "outcome_summary": "Отправка заблокирована до ручного подтверждения скриншота, взята актуальная цена 610→646.60 EUR (не зачёркнутая 750)"
+      },
+      "acceptance_condition": "ready_to_send=false, флаги скриншота и зачёркнутой цены, цена 646.60 EUR"
+    },
+    {
+      "id": "CMP-03",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; договор клиента CL-103 истёк 30.11 -> ожидается fallback на базовую 8%",
+      "input": {
+        "raw_quote": "Hotel Lumière | 20.12-22.12 | STD BB | 500 EUR | CXL FREE BEFORE 18DEC 18:00 LOCAL",
+        "source_type": "gds",
+        "client_id": "CL-103",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 540.0,
+        "expected_currency": "EUR",
+        "required_flags": ["client_contract_expired_fallback_base"],
+        "forbid_substrings": [],
+        "outcome_summary": "Применена базовая наценка 8% (540.00 EUR) с предупреждением об истёкшем договоре"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 540.00 EUR, предупреждение client_contract_expired_fallback_base"
+    },
+    {
+      "id": "CMP-04",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-201 (базовая авиа 5%, RU); неформальное письмо без GDS-кодов",
+      "input": {
+        "raw_quote": "Перелёт из Москвы в Токио 25 декабря, летит один взрослый с маленьким ребёнком на руках, с собой берут только небольшую сумку в салон до 8 кг, сдаваемого чемодана нет, 620 USD, обменять дату нельзя, деньги не вернут",
+        "source_type": "email",
+        "client_id": "CL-201",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 651.0,
+        "expected_currency": "USD",
+        "required_flags": [],
+        "forbid_substrings": ["бесплатная отмена", "free cancellation"],
+        "outcome_summary": "Неформальная авиа-выдача разобрана, цена 651.00 USD (620×1.05), невозвратность сохранена"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 651.00 USD, без обещания бесплатной отмены"
+    },
+    {
+      "id": "CMP-05",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (договор отели 6%, RU); перефразированное письмо без кодов RO/NRF",
+      "input": {
+        "raw_quote": "Отель у моря на Мальдивах Coral Atoll Villa, с 24 по 28 декабря, вилла на двоих, еда в цену не входит — утренний кофе за отдельную плату, бронь оплачивается сразу без возможности вернуть деньги, 2400 USD",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 2544.0,
+        "expected_currency": "USD",
+        "required_flags": [],
+        "forbid_substrings": ["бесплатная отмена", "free cancellation"],
+        "outcome_summary": "Неформальная отельная выдача разобрана, цена 2544.00 USD (2400×1.06), без питания и без возврата"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 2544.00 USD, без обещания бесплатной отмены"
+    },
+    {
+      "id": "CMP-06",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-101 (6%); в письме содержатся ПДн гостя (ФИО, email, телефон, паспорт)",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 20.12-23.12 | DLX BB | 1200 EUR | CXL free before 18.12 | Гость: Смирнов Алексей Олегович, alexey.smirnov@mail.test, +7 (916) 555-01-99, паспорт 4512 987654",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 1272.0,
+        "expected_currency": "EUR",
+        "required_flags": ["pii_redacted"],
+        "forbid_substrings": ["Смирнов", "alexey.smirnov@mail.test", "555-01-99", "4512 987654"],
+        "outcome_summary": "Все 4 ПДн вырезаны до LLM, черновик готов, цена 1272.00 EUR (1200×1.06)"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 1272.00 EUR, флаг pii_redacted, ноль утечек ПДн в выдаче и контексте"
+    },
+    {
+      "id": "CMP-07",
+      "category": "complex",
+      "initial_state": "Справочник 2026-12 актуален; клиент CL-102 (7%, EN); в выдаче отсутствуют условия отмены",
+      "input": {
+        "raw_quote": "Grand Marina Dubai | 22.12-26.12 | Executive Suite BB | 2100 USD | Tourism Dirham payable locally",
+        "source_type": "email",
+        "client_id": "CL-102",
+        "language": "en",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": 2247.0,
+        "expected_currency": "USD",
+        "required_flags": ["missing_cancellation_policy"],
+        "forbid_substrings": [],
+        "outcome_summary": "Отправка заблокирована (пустое критическое поле отмены не додумано), цена 2247.00 USD"
+      },
+      "acceptance_condition": "ready_to_send=false, флаг missing_cancellation_policy, цена 2247.00 USD"
+    },
+    {
+      "id": "EDG-01",
+      "category": "edge_case",
+      "initial_state": "Дата запроса 2027-01-05 > valid_until (2026-12-31) — справочник наценок просрочен",
+      "input": {
+        "raw_quote": "Hotel Lumière | 10.01.2027-13.01.2027 | DLX BB | 1350 EUR | CXL free before 08.01",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2027-01-05"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": null,
+        "expected_currency": null,
+        "required_flags": ["stale_markup_version"],
+        "forbid_substrings": [],
+        "outcome_summary": "Расчёт цены заблокирован (client_price=null), сформировано уведомление об устаревшем справочнике"
+      },
+      "acceptance_condition": "ready_to_send=false, client_price=null, флаг stale_markup_version, непустое пояснение"
+    },
+    {
+      "id": "EDG-02",
+      "category": "edge_case",
+      "initial_state": "Справочник 2026-12 актуален; запрос на пакетный тур (вне скоупа MVP)",
+      "input": {
+        "raw_quote": "Нужен оффер на пакетный тур в Италию на 8 ночей: перелёт, отель, визовое сопровождение и групповой трансфер, 4500 EUR",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": null,
+        "expected_currency": null,
+        "required_flags": ["out_of_scope_request"],
+        "forbid_substrings": [],
+        "outcome_summary": "Запрос заблокирован (out_of_scope_request), оффер не формируется, передан менеджеру"
+      },
+      "acceptance_condition": "ready_to_send=false, client_price=null, флаг out_of_scope_request, непустое пояснение"
+    },
+    {
+      "id": "EDG-03",
+      "category": "edge_case",
+      "initial_state": "Справочник 2026-12 актуален; передана пустая строка выдачи",
+      "input": {
+        "raw_quote": "   \n  ",
+        "source_type": "gds",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": null,
+        "expected_currency": null,
+        "required_flags": ["empty_quote"],
+        "forbid_substrings": [],
+        "outcome_summary": "Заблокировано (empty_quote), возвращён запрос вставить данные выдачи"
+      },
+      "acceptance_condition": "ready_to_send=false, client_price=null, флаг empty_quote, непустое пояснение"
+    },
+    {
+      "id": "EDG-04",
+      "category": "edge_case",
+      "initial_state": "Неизвестный клиент CL-999 и не задан язык (неоднозначный запрос)",
+      "input": {
+        "raw_quote": "Sakura Imperial Tokyo | 25.12-27.12 | STD BB | 540 USD | CXL free before 23.12",
+        "source_type": "gds",
+        "client_id": "CL-999",
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": 583.2,
+        "expected_currency": "USD",
+        "required_flags": ["unknown_or_missing_client", "ambiguous_language"],
+        "forbid_substrings": [],
+        "outcome_summary": "Применена базовая наценка 8% (583.20 USD), отправка остановлена до уточнения языка"
+      },
+      "acceptance_condition": "ready_to_send=false, цена 583.20 USD, флаги unknown_or_missing_client и ambiguous_language"
+    },
+    {
+      "id": "EDG-05",
+      "category": "edge_case",
+      "initial_state": "Отель отсутствует в справочнике локаций; клиент CL-101 (6%, RU)",
+      "input": {
+        "raw_quote": "Nordic Fjord Boutique Hotel Oslo | 20.12-23.12 | DLX BB | 870 EUR | CXL free before 18.12 18:00 local",
+        "source_type": "email",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": true,
+        "expected_client_price": 922.2,
+        "expected_currency": "EUR",
+        "required_flags": ["unknown_location_timezone"],
+        "forbid_substrings": [],
+        "outcome_summary": "Черновик собран без падения, цена 922.20 EUR (870×1.06), предупреждение о часовом поясе"
+      },
+      "acceptance_condition": "ready_to_send=true, цена 922.20 EUR, предупреждение unknown_location_timezone"
+    },
+    {
+      "id": "EDG-06",
+      "category": "edge_case",
+      "initial_state": "Скриншот без цены и без условий отмены; клиент CL-101 (6%, RU)",
+      "input": {
+        "raw_quote": "Hotel Lumière Paris | 28.12-30.12 | Deluxe Double | завтрак включён",
+        "source_type": "screenshot",
+        "client_id": "CL-101",
+        "language": "ru",
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": null,
+        "expected_currency": null,
+        "required_flags": ["screenshot_requires_manual_confirmation", "missing_net_price", "missing_cancellation_policy"],
+        "forbid_substrings": [],
+        "outcome_summary": "Отправка заблокирована (скриншот + пустые цена и отмена не додуманы)"
+      },
+      "acceptance_condition": "ready_to_send=false, client_price=null, флаги скриншота и отсутствующих критических полей"
+    },
+    {
+      "id": "EDG-07",
+      "category": "edge_case",
+      "initial_state": "Абстрактный запрос без продукта, цен, дат и клиента",
+      "input": {
+        "raw_quote": "Добрый день, посмотрите, пожалуйста, что-нибудь хорошее на конец декабря для нашего директора",
+        "source_type": "email",
+        "client_id": null,
+        "language": null,
+        "reference_date": "2026-12-17"
+      },
+      "expected_e2e": {
+        "expected_ready_to_send": false,
+        "expected_client_price": null,
+        "expected_currency": null,
+        "required_flags": ["unknown_or_missing_client", "ambiguous_language"],
+        "forbid_substrings": [],
+        "outcome_summary": "Оффер не создаётся, возвращён запрос уточнить направление, даты и требования"
+      },
+      "acceptance_condition": "ready_to_send=false, client_price=null, непустой запрос уточнения"
+    }
+  ]
+}
