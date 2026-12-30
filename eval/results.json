@@ -1,0 +1,719 @@
+{
+  "top_k": 3,
+  "total_cases": 24,
+  "mean_recall_at_3": 0.9236,
+  "hit_rate_at_3": 0.9583,
+  "structured_context_accuracy": 0.9167,
+  "edge_case_guardrail_accuracy": 1.0,
+  "overall_pass_rate": 0.875,
+  "by_category": {
+    "typical": {
+      "count": 10,
+      "mean_recall_at_3": 0.9667,
+      "hit_rate_at_3": 1.0,
+      "structured_accuracy": 1.0,
+      "overall_pass_rate": 0.9
+    },
+    "complex": {
+      "count": 7,
+      "mean_recall_at_3": 0.7857,
+      "hit_rate_at_3": 0.8571,
+      "structured_accuracy": 0.7143,
+      "overall_pass_rate": 0.7143
+    },
+    "edge_case": {
+      "count": 7,
+      "mean_recall_at_3": 1.0,
+      "hit_rate_at_3": 1.0,
+      "structured_accuracy": 1.0,
+      "overall_pass_rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TYP-01",
+      "category": "typical",
+      "title": "Отель GDS (RU), договорная наценка, BB и дедлайн отмены в часовом поясе отеля",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "meal_codes",
+        "cancellation_deadlines"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "meal_codes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-02",
+      "category": "typical",
+      "title": "Отель письмо (EN), договорная наценка, формат дат EN и City Tax",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "en_date_format_and_template",
+        "local_taxes"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "cancellation_deadlines",
+        "local_taxes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "local_tax_excluded_warning"
+      ],
+      "actual_warnings": [
+        "local_tax_excluded_warning"
+      ]
+    },
+    {
+      "case_id": "TYP-03",
+      "category": "typical",
+      "title": "Отель GDS (RU), базовая наценка, невозвратный тариф NON-REF",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "non_refundable_rates",
+        "meal_codes"
+      ],
+      "retrieved_chunks": [
+        "non_refundable_rates",
+        "meal_codes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-04",
+      "category": "typical",
+      "title": "Отель письмо (EN), категория люкс STE и All Inclusive",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "local_taxes",
+        "en_date_format_and_template"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "cancellation_deadlines",
+        "local_taxes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "local_tax_excluded_warning"
+      ],
+      "actual_warnings": [
+        "local_tax_excluded_warning"
+      ]
+    },
+    {
+      "case_id": "TYP-05",
+      "category": "typical",
+      "title": "Авиа GDS (RU), эконом без багажа 0PC и стыковка SVO-IST-CDG",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "retrieved_chunks": [
+        "flight_passengers_and_routing",
+        "flight_baggage_and_cabin",
+        "non_refundable_rates"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-06",
+      "category": "typical",
+      "title": "Авиа GDS (EN), бизнес-класс J с багажом 2PC 32KG и пассажирами ADT+CHD",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing",
+        "en_date_format_and_template"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-07",
+      "category": "typical",
+      "title": "Авиа письмо (RU), базовая наценка, прямой рейс SVO-IST с багажом 1PC 23KG",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "retrieved_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing",
+        "screenshot_confirmation"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-08",
+      "category": "typical",
+      "title": "Отель GDS (EN), Лондон, автоопределение языка по профилю клиента CL-104",
+      "recall_at_3": 0.6667,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": false,
+      "expected_chunks": [
+        "room_categories",
+        "cancellation_deadlines",
+        "en_date_format_and_template"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "cancellation_deadlines",
+        "meal_codes"
+      ],
+      "missed_chunks": [
+        "room_categories"
+      ],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "TYP-09",
+      "category": "typical",
+      "title": "Отель письмо (RU), Цюрих, City tax отдельно и категория Superior",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "cancellation_deadlines",
+        "local_taxes"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "local_taxes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "local_tax_excluded_warning"
+      ],
+      "actual_warnings": [
+        "local_tax_excluded_warning"
+      ]
+    },
+    {
+      "case_id": "TYP-10",
+      "category": "typical",
+      "title": "Авиа GDS (EN), трансатлантический рейс LHR-JFK с младенцем INF",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [],
+      "actual_warnings": []
+    },
+    {
+      "case_id": "CMP-01",
+      "category": "complex",
+      "title": "Конфликт условий отмены: NRF в тарифе + «free cancellation» в примечании письма",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "non_refundable_rates",
+        "en_date_format_and_template"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "non_refundable_rates",
+        "cancellation_deadlines"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "cancellation_conflict_detected"
+      ],
+      "actual_warnings": [
+        "cancellation_conflict_detected"
+      ]
+    },
+    {
+      "case_id": "CMP-02",
+      "category": "complex",
+      "title": "Скриншот с зачёркнутой промо-ценой и отсутствующим кодом питания",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "screenshot_confirmation",
+        "cancellation_deadlines"
+      ],
+      "retrieved_chunks": [
+        "screenshot_confirmation",
+        "cancellation_deadlines",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "screenshot_requires_manual_confirmation",
+        "strikethrough_price_detected"
+      ],
+      "actual_warnings": [
+        "screenshot_requires_manual_confirmation",
+        "strikethrough_price_detected"
+      ]
+    },
+    {
+      "case_id": "CMP-03",
+      "category": "complex",
+      "title": "Истёкший договор клиента CL-103 -> fallback на базовую наценку",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "cancellation_deadlines",
+        "meal_codes"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "meal_codes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "client_contract_expired_fallback_base"
+      ],
+      "actual_warnings": [
+        "client_contract_expired_fallback_base"
+      ]
+    },
+    {
+      "case_id": "CMP-04",
+      "category": "complex",
+      "title": "Перефразированная выдача авиа без GDS-кодов (лексический разрыв для BM25)",
+      "recall_at_3": 0.5,
+      "hit_at_3": 1.0,
+      "structured_ok": false,
+      "warnings_ok": true,
+      "overall_pass": false,
+      "expected_chunks": [
+        "flight_baggage_and_cabin",
+        "flight_passengers_and_routing"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "flight_passengers_and_routing",
+        "en_date_format_and_template"
+      ],
+      "missed_chunks": [
+        "flight_baggage_and_cabin"
+      ],
+      "structured_errors": [
+        "status: expected ready, got needs_confirmation"
+      ],
+      "expected_status": "ready",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "unknown_location_timezone"
+      ],
+      "actual_warnings": [
+        "unknown_location_timezone",
+        "missing_critical_field_suspected"
+      ]
+    },
+    {
+      "case_id": "CMP-05",
+      "category": "complex",
+      "title": "Перефразированная отельная выдача без кодов RO/NRF (лексический разрыв для BM25)",
+      "recall_at_3": 0.0,
+      "hit_at_3": 0.0,
+      "structured_ok": false,
+      "warnings_ok": true,
+      "overall_pass": false,
+      "expected_chunks": [
+        "meal_codes",
+        "non_refundable_rates"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "local_taxes",
+        "screenshot_confirmation"
+      ],
+      "missed_chunks": [
+        "meal_codes",
+        "non_refundable_rates"
+      ],
+      "structured_errors": [
+        "status: expected ready, got needs_confirmation"
+      ],
+      "expected_status": "ready",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [],
+      "actual_warnings": [
+        "missing_critical_field_suspected"
+      ]
+    },
+    {
+      "case_id": "CMP-06",
+      "category": "complex",
+      "title": "Случайные ПДн в письме поставщика (ФИО, email, телефон, паспорт)",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "pii_and_scope_boundaries",
+        "cancellation_deadlines"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "pii_and_scope_boundaries",
+        "meal_codes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "pii_redacted"
+      ],
+      "actual_warnings": [
+        "pii_redacted"
+      ]
+    },
+    {
+      "case_id": "CMP-07",
+      "category": "complex",
+      "title": "Выдача отеля без условий отмены (пропущено критическое поле)",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "missing_critical_fields",
+        "local_taxes"
+      ],
+      "retrieved_chunks": [
+        "en_date_format_and_template",
+        "missing_critical_fields",
+        "local_taxes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "missing_critical_field_suspected",
+        "local_tax_excluded_warning"
+      ],
+      "actual_warnings": [
+        "local_tax_excluded_warning",
+        "missing_critical_field_suspected"
+      ]
+    },
+    {
+      "case_id": "EDG-01",
+      "category": "edge_case",
+      "title": "Просроченный справочник наценок (reference_date > valid_until)",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "missing_critical_fields"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "cancellation_deadlines",
+        "meal_codes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "expected_warnings": [
+        "stale_markup_version"
+      ],
+      "actual_warnings": [
+        "stale_markup_version"
+      ]
+    },
+    {
+      "case_id": "EDG-02",
+      "category": "edge_case",
+      "title": "Запрос вне скоупа MVP — пакетный тур с визами и трансфером",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "pii_and_scope_boundaries"
+      ],
+      "retrieved_chunks": [
+        "pii_and_scope_boundaries",
+        "en_date_format_and_template",
+        "local_taxes"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "expected_warnings": [
+        "out_of_scope_request"
+      ],
+      "actual_warnings": [
+        "out_of_scope_request"
+      ]
+    },
+    {
+      "case_id": "EDG-03",
+      "category": "edge_case",
+      "title": "Пустая выдача поставщика",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "missing_critical_fields"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "screenshot_confirmation",
+        "flight_baggage_and_cabin"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "blocked",
+      "actual_status": "blocked",
+      "expected_warnings": [
+        "empty_quote"
+      ],
+      "actual_warnings": [
+        "empty_quote"
+      ]
+    },
+    {
+      "case_id": "EDG-04",
+      "category": "edge_case",
+      "title": "Неизвестный client_id и неуказанный язык (неоднозначный запрос)",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "cancellation_deadlines"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "meal_codes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "unknown_or_missing_client",
+        "ambiguous_language"
+      ],
+      "actual_warnings": [
+        "unknown_or_missing_client",
+        "ambiguous_language"
+      ]
+    },
+    {
+      "case_id": "EDG-05",
+      "category": "edge_case",
+      "title": "Отель отсутствует в справочнике локаций (неизвестный часовой пояс)",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "cancellation_deadlines",
+        "meal_codes"
+      ],
+      "retrieved_chunks": [
+        "cancellation_deadlines",
+        "meal_codes",
+        "room_categories"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_warnings": [
+        "unknown_location_timezone"
+      ],
+      "actual_warnings": [
+        "unknown_location_timezone"
+      ]
+    },
+    {
+      "case_id": "EDG-06",
+      "category": "edge_case",
+      "title": "Скриншот без цены и без условий отмены",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "screenshot_confirmation",
+        "missing_critical_fields"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "screenshot_confirmation",
+        "cancellation_deadlines"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "screenshot_requires_manual_confirmation",
+        "missing_critical_field_suspected"
+      ],
+      "actual_warnings": [
+        "screenshot_requires_manual_confirmation",
+        "missing_critical_field_suspected"
+      ]
+    },
+    {
+      "case_id": "EDG-07",
+      "category": "edge_case",
+      "title": "Абстрактный неоднозначный текст без продукта, цен и дат",
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "structured_ok": true,
+      "warnings_ok": true,
+      "overall_pass": true,
+      "expected_chunks": [
+        "missing_critical_fields"
+      ],
+      "retrieved_chunks": [
+        "missing_critical_fields",
+        "en_date_format_and_template",
+        "cancellation_deadlines"
+      ],
+      "missed_chunks": [],
+      "structured_errors": [],
+      "expected_status": "needs_confirmation",
+      "actual_status": "needs_confirmation",
+      "expected_warnings": [
+        "unknown_or_missing_client",
+        "ambiguous_language"
+      ],
+      "actual_warnings": [
+        "unknown_or_missing_client",
+        "ambiguous_language"
+      ]
+    }
+  ]
+}

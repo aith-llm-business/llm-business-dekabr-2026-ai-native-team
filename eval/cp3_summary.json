@@ -1,0 +1,357 @@
+{
+  "currency": "RUB",
+  "usd_to_rub": 82.3316,
+  "usd_to_rub_source": "Официальный курс ЦБ РФ на 24.12.2026 (https://www.cbr.ru/currency_base/daily/)",
+  "pricing_date": "2026-12-24",
+  "expected_monthly_tasks": 3000,
+  "fixed_external_services_rub_per_month": 2500.0,
+  "quantile_method": "linear_interpolation_R7",
+  "models": [
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "display_name": "gpt-oss-20b (Open-source, API)",
+      "provider": "OpenRouter / Disputa LLM Gateway",
+      "is_open_source": true,
+      "runs_total": 24,
+      "runs_with_metrics": 24,
+      "solved_tasks": 24,
+      "failed_tasks": 0,
+      "total_llm_calls": 44,
+      "failed_llm_calls": 0,
+      "total_input_tokens": 29150,
+      "total_cached_tokens": 2432,
+      "total_output_tokens": 19355,
+      "total_reasoning_tokens": 15403,
+      "total_tokens": 48505,
+      "total_tariff_cost_usd": 0.003354,
+      "total_effective_cost_usd": 0.011708,
+      "total_effective_cost_rub": 0.9639,
+      "var_cost_per_solved_usd": 0.000488,
+      "var_cost_per_solved_rub": 0.0402,
+      "monthly_budget_at_expected_rub": 2620.49,
+      "full_cost_per_solved_at_expected_rub": 0.8735,
+      "duration_q": {
+        "p50": 1.93,
+        "p90": 2.53,
+        "p95": 2.96
+      },
+      "input_tokens_q": {
+        "p50": 1350.0,
+        "p90": 1413.8,
+        "p95": 1433.3
+      },
+      "output_tokens_q": {
+        "p50": 888.5,
+        "p90": 1109.5,
+        "p95": 1191.3
+      },
+      "total_tokens_q": {
+        "p50": 2233.0,
+        "p90": 2406.7,
+        "p95": 2536.6
+      }
+    },
+    {
+      "model_id": "amazon/nova-lite-v1",
+      "display_name": "Amazon Nova Lite v1 (API)",
+      "provider": "AWS Bedrock via OpenRouter / Disputa LLM Gateway",
+      "is_open_source": false,
+      "runs_total": 24,
+      "runs_with_metrics": 24,
+      "solved_tasks": 24,
+      "failed_tasks": 0,
+      "total_llm_calls": 44,
+      "failed_llm_calls": 0,
+      "total_input_tokens": 35110,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 5068,
+      "total_reasoning_tokens": 0,
+      "total_tokens": 40178,
+      "total_tariff_cost_usd": 0.003323,
+      "total_effective_cost_usd": 0.003323,
+      "total_effective_cost_rub": 0.2736,
+      "var_cost_per_solved_usd": 0.000138,
+      "var_cost_per_solved_rub": 0.0114,
+      "monthly_budget_at_expected_rub": 2534.2,
+      "full_cost_per_solved_at_expected_rub": 0.8447,
+      "duration_q": {
+        "p50": 2.8,
+        "p90": 3.25,
+        "p95": 3.47
+      },
+      "input_tokens_q": {
+        "p50": 1624.0,
+        "p90": 1712.1,
+        "p95": 1718.1
+      },
+      "output_tokens_q": {
+        "p50": 212.5,
+        "p90": 247.1,
+        "p95": 259.5
+      },
+      "total_tokens_q": {
+        "p50": 1842.0,
+        "p90": 1915.9,
+        "p95": 1932.5
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "display_name": "Claude Haiku 5.5 (API)",
+      "provider": "Anthropic via Disputa LLM Gateway",
+      "is_open_source": false,
+      "runs_total": 24,
+      "runs_with_metrics": 24,
+      "solved_tasks": 24,
+      "failed_tasks": 0,
+      "total_llm_calls": 44,
+      "failed_llm_calls": 0,
+      "total_input_tokens": 39281,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 19727,
+      "total_reasoning_tokens": 0,
+      "total_tokens": 59008,
+      "total_tariff_cost_usd": 0.013792,
+      "total_effective_cost_usd": 0.013792,
+      "total_effective_cost_rub": 1.1355,
+      "var_cost_per_solved_usd": 0.000575,
+      "var_cost_per_solved_rub": 0.0473,
+      "monthly_budget_at_expected_rub": 2641.94,
+      "full_cost_per_solved_at_expected_rub": 0.8806,
+      "duration_q": {
+        "p50": 5.01,
+        "p90": 6.33,
+        "p95": 6.82
+      },
+      "input_tokens_q": {
+        "p50": 1842.0,
+        "p90": 1888.9,
+        "p95": 1893.5
+      },
+      "output_tokens_q": {
+        "p50": 827.0,
+        "p90": 1113.3,
+        "p95": 1209.3
+      },
+      "total_tokens_q": {
+        "p50": 2655.5,
+        "p90": 2941.3,
+        "p95": 3047.7
+      }
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5 (API)",
+      "provider": "Anthropic via Disputa LLM Gateway",
+      "is_open_source": false,
+      "runs_total": 24,
+      "runs_with_metrics": 24,
+      "solved_tasks": 24,
+      "failed_tasks": 0,
+      "total_llm_calls": 44,
+      "failed_llm_calls": 0,
+      "total_input_tokens": 39411,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 18549,
+      "total_reasoning_tokens": 0,
+      "total_tokens": 57960,
+      "total_tariff_cost_usd": 0.264312,
+      "total_effective_cost_usd": 0.264312,
+      "total_effective_cost_rub": 21.7612,
+      "var_cost_per_solved_usd": 0.011013,
+      "var_cost_per_solved_rub": 0.9067,
+      "monthly_budget_at_expected_rub": 5220.15,
+      "full_cost_per_solved_at_expected_rub": 1.7401,
+      "duration_q": {
+        "p50": 7.71,
+        "p90": 11.21,
+        "p95": 11.42
+      },
+      "input_tokens_q": {
+        "p50": 1847.0,
+        "p90": 1906.4,
+        "p95": 1910.0
+      },
+      "output_tokens_q": {
+        "p50": 786.0,
+        "p90": 1146.5,
+        "p95": 1257.4
+      },
+      "total_tokens_q": {
+        "p50": 2588.0,
+        "p90": 3023.7,
+        "p95": 3104.5
+      }
+    }
+  ],
+  "local_server": {
+    "model_id": "openai/gpt-oss-20b",
+    "display_name": "gpt-oss-20b (свой сервер 1×RTX 4090)",
+    "gpu_spec": "1× NVIDIA RTX 4090 24 GB VRAM (MXFP4, vLLM)",
+    "host_spec": "4U rack chassis, AMD EPYC/Ryzen 16c, 64 GB RAM, 2 TB NVMe, 1200W Platinum PSU",
+    "in_tokens_per_solved": 1214.6,
+    "out_tokens_per_solved": 806.5,
+    "calls_per_solved": 1.83,
+    "gpu_sec_per_solved": 2.867,
+    "max_solved_tasks_per_month": 69056,
+    "amortization_rub_per_month": 11666.67,
+    "colocation_rub_per_month": 10000.0,
+    "maintenance_rub_per_month": 14000.0,
+    "idle_electricity_rub_per_month": 1113.84,
+    "external_services_rub_per_month": 2500.0,
+    "total_fixed_rub_per_month": 39280.51,
+    "var_electricity_rub_per_solved": 0.00308,
+    "monthly_budget_at_expected_rub": 39289.75,
+    "full_cost_per_solved_at_expected_rub": 13.0966,
+    "intersections": {
+      "openai/gpt-oss-20b": {
+        "tasks_per_month": 990861,
+        "monthly_rub": 42332.61,
+        "within_single_server_capacity": false
+      },
+      "amazon/nova-lite-v1": {
+        "tasks_per_month": 4420870,
+        "monthly_rub": 52897.91,
+        "within_single_server_capacity": false
+      },
+      "claude-haiku-5-5": {
+        "tasks_per_month": 831767,
+        "monthly_rub": 41842.56,
+        "within_single_server_capacity": false
+      },
+      "claude-sonnet-5-5": {
+        "tasks_per_month": 40704,
+        "monthly_rub": 39405.88,
+        "within_single_server_capacity": true
+      }
+    }
+  },
+  "sample_worked_runs": {
+    "proprietary": {
+      "case_id": "TYP-01",
+      "category": "typical",
+      "model_id": "claude-haiku-5-5",
+      "context_status": "ready",
+      "product_type": "hotel",
+      "status": "solved",
+      "solved": true,
+      "solve_reason": "offer_draft_assembled_and_verified",
+      "total_duration_sec": 4.5146,
+      "context_duration_sec": 0.0012,
+      "llm_calls": 2,
+      "failed_calls": 0,
+      "input_tokens": 1866,
+      "cached_tokens": 0,
+      "output_tokens": 671,
+      "reasoning_tokens": 0,
+      "total_tokens": 2537,
+      "tariff_cost_usd": 0.0005221,
+      "gateway_cost_usd": null,
+      "effective_cost_usd": 0.0005221,
+      "computed_client_price": 1431.0,
+      "computed_currency": "EUR",
+      "verification_status": "ready_for_manager_review",
+      "verification_issues": [],
+      "steps": [
+        {
+          "step_name": "extract_fields",
+          "attempt": 1,
+          "model_requested": "claude-haiku-5-5",
+          "model_resolved": "claude-haiku-5-5",
+          "latency_sec": 3.3073,
+          "prompt_tokens": 1624,
+          "cached_tokens": 0,
+          "completion_tokens": 579,
+          "reasoning_tokens": 0,
+          "total_tokens": 2203,
+          "tariff_cost_usd": 0.0004519,
+          "gateway_cost_usd": null,
+          "http_status": 200,
+          "ok": true,
+          "error": null
+        },
+        {
+          "step_name": "draft_free_text",
+          "attempt": 1,
+          "model_requested": "claude-haiku-5-5",
+          "model_resolved": "claude-haiku-5-5",
+          "latency_sec": 1.2055,
+          "prompt_tokens": 242,
+          "cached_tokens": 0,
+          "completion_tokens": 92,
+          "reasoning_tokens": 0,
+          "total_tokens": 334,
+          "tariff_cost_usd": 7.02e-05,
+          "gateway_cost_usd": null,
+          "http_status": 200,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "output_preview": "Рады предложить вам вариант размещения в отеле Hotel Lumière Paris. Номер категории DLX DBL с завтраком (BB) создаст комфортные условия для вашей поездки. Готовы подробнее обсудить детали и помочь с выбором.\n\nПараметры оффера (подставлено шаблоном):\n- Вариант: Hotel Lumière Paris\n- Даты: 12.12.2026-"
+    },
+    "open_source": {
+      "case_id": "TYP-01",
+      "category": "typical",
+      "model_id": "openai/gpt-oss-20b",
+      "context_status": "ready",
+      "product_type": "hotel",
+      "status": "solved",
+      "solved": true,
+      "solve_reason": "offer_draft_assembled_and_verified",
+      "total_duration_sec": 2.2044,
+      "context_duration_sec": 0.0005,
+      "llm_calls": 2,
+      "failed_calls": 0,
+      "input_tokens": 1377,
+      "cached_tokens": 0,
+      "output_tokens": 688,
+      "reasoning_tokens": 495,
+      "total_tokens": 2065,
+      "tariff_cost_usd": 0.00013075,
+      "gateway_cost_usd": 0.00048177,
+      "effective_cost_usd": 0.00048177,
+      "computed_client_price": 1431.0,
+      "computed_currency": "EUR",
+      "verification_status": "ready_for_manager_review",
+      "verification_issues": [],
+      "steps": [
+        {
+          "step_name": "extract_fields",
+          "attempt": 1,
+          "model_requested": "openai/gpt-oss-20b",
+          "model_resolved": "openai/gpt-oss-20b",
+          "latency_sec": 1.5563,
+          "prompt_tokens": 1147,
+          "cached_tokens": 0,
+          "completion_tokens": 503,
+          "reasoning_tokens": 407,
+          "total_tokens": 1650,
+          "tariff_cost_usd": 9.98e-05,
+          "gateway_cost_usd": 0.00037607,
+          "http_status": 200,
+          "ok": true,
+          "error": null
+        },
+        {
+          "step_name": "draft_free_text",
+          "attempt": 1,
+          "model_requested": "openai/gpt-oss-20b",
+          "model_resolved": "openai/gpt-oss-20b",
+          "latency_sec": 0.6473,
+          "prompt_tokens": 230,
+          "cached_tokens": 0,
+          "completion_tokens": 185,
+          "reasoning_tokens": 88,
+          "total_tokens": 415,
+          "tariff_cost_usd": 3.095e-05,
+          "gateway_cost_usd": 0.0001057,
+          "http_status": 200,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "output_preview": "Уважаемые партнёры, рады предложить вам уникальный вариант размещения в отеле Lumière Paris. Комната DLX DBL с завтраком в комплекте (BB) сочетает комфорт, элегантность и выгодные условия, идеально подходящие для деловых поездок. Ожидайте высокий уровень сервиса и уют в сердце Парижа, где каждая дет"
+    }
+  }
+}

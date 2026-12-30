@@ -1,0 +1,88 @@
+{
+  "dataset_kind": "synthetic",
+  "note": "Синтетический справочник отелей и IATA-аэропортов с часовыми поясами и местными сборами.",
+  "hotels": [
+    {
+      "id": "HTL-PAR-01",
+      "name": "Hotel Lumière",
+      "aliases": ["Hotel Lumiere", "Lumière Paris", "Lumiere Paris"],
+      "city": "Paris",
+      "country": "France",
+      "timezone": "Europe/Paris",
+      "utc_offset": "UTC+1",
+      "local_tax_note": "City tax оплачивается на месте, если не указано 'tax included'."
+    },
+    {
+      "id": "HTL-DXB-01",
+      "name": "Grand Marina Dubai",
+      "aliases": ["Grand Marina", "Marina Dubai"],
+      "city": "Dubai",
+      "country": "UAE",
+      "timezone": "Asia/Dubai",
+      "utc_offset": "UTC+4",
+      "local_tax_note": "Tourism Dirham оплачивается гостем при заселении."
+    },
+    {
+      "id": "HTL-TYO-01",
+      "name": "Sakura Imperial Tokyo",
+      "aliases": ["Sakura Imperial", "Imperial Tokyo"],
+      "city": "Tokyo",
+      "country": "Japan",
+      "timezone": "Asia/Tokyo",
+      "utc_offset": "UTC+9",
+      "local_tax_note": "Accommodation tax может взиматься на ресепшене."
+    },
+    {
+      "id": "HTL-IST-01",
+      "name": "Bosphorus Crest Istanbul",
+      "aliases": ["Bosphorus Crest"],
+      "city": "Istanbul",
+      "country": "Turkey",
+      "timezone": "Europe/Istanbul",
+      "utc_offset": "UTC+3",
+      "local_tax_note": "Налоги обычно включены в B2B-тариф, проверять примечание поставщика."
+    },
+    {
+      "id": "HTL-LON-01",
+      "name": "Thames Crown London",
+      "aliases": ["Thames Crown"],
+      "city": "London",
+      "country": "UK",
+      "timezone": "Europe/London",
+      "utc_offset": "UTC+0",
+      "local_tax_note": "VAT обычно включён в тариф, проверять пометку excl. VAT."
+    },
+    {
+      "id": "HTL-MLE-01",
+      "name": "Coral Atoll Villa",
+      "aliases": ["Coral Atoll", "Coral Atoll Maldives"],
+      "city": "Male",
+      "country": "Maldives",
+      "timezone": "Indian/Maldives",
+      "utc_offset": "UTC+5",
+      "local_tax_note": "Green Tax и трансфер (speedboat/seaplane) часто не входят в базовый тариф."
+    },
+    {
+      "id": "HTL-ZRH-01",
+      "name": "Alpine Lodge Zurich",
+      "aliases": ["Alpine Lodge"],
+      "city": "Zurich",
+      "country": "Switzerland",
+      "timezone": "Europe/Zurich",
+      "utc_offset": "UTC+1",
+      "local_tax_note": "City tax в CHF на человека за ночь оплачивается на месте."
+    }
+  ],
+  "airports": {
+    "CDG": {"city": "Paris", "timezone": "Europe/Paris", "utc_offset": "UTC+1"},
+    "DXB": {"city": "Dubai", "timezone": "Asia/Dubai", "utc_offset": "UTC+4"},
+    "HND": {"city": "Tokyo", "timezone": "Asia/Tokyo", "utc_offset": "UTC+9"},
+    "IST": {"city": "Istanbul", "timezone": "Europe/Istanbul", "utc_offset": "UTC+3"},
+    "LHR": {"city": "London", "timezone": "Europe/London", "utc_offset": "UTC+0"},
+    "MLE": {"city": "Male", "timezone": "Indian/Maldives", "utc_offset": "UTC+5"},
+    "SVO": {"city": "Moscow", "timezone": "Europe/Moscow", "utc_offset": "UTC+3"},
+    "LED": {"city": "Saint Petersburg", "timezone": "Europe/Moscow", "utc_offset": "UTC+3"},
+    "JFK": {"city": "New York", "timezone": "America/New_York", "utc_offset": "UTC-5"},
+    "ZRH": {"city": "Zurich", "timezone": "Europe/Zurich", "utc_offset": "UTC+1"}
+  }
+}
