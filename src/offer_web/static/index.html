@@ -3,249 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Offer Copilot — ИИ-черновики B2B-офферов</title>
+  <title>Offer Copilot — B2B-офферы</title>
   <style>
     :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --ink: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --ok-bg: #ecfdf5;
-      --ok-border: #6ee7b7;
-      --ok-ink: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-border: #fcd34d;
-      --warn-ink: #92400e;
-      --err-bg: #fef2f2;
-      --err-border: #fca5a5;
-      --err-ink: #991b1b;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --canvas: #f8f7f4;
+      --paper: #ffffff;
+      --paper-subtle: #f4f2ed;
+      --line: #e5e1d8;
+      --line-strong: #cfc9bc;
+      --ink: #171614;
+      --ink-2: #4f4b45;
+      --ink-3: #847e75;
+      --accent: #183a34;
+      --accent-hover: #102925;
+      --ok: #146c43;
+      --ok-bg: #eef7f2;
+      --ok-line: #b9e2cb;
+      --warn: #8a5300;
+      --warn-bg: #fdf6e9;
+      --warn-line: #f0d7a8;
+      --err: #a62626;
+      --err-bg: #fdf2f2;
+      --err-line: #f1c0c0;
+      --r: 10px;
+      --r-sm: 7px;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: var(--canvas);
       color: var(--ink);
-      line-height: 1.45;
+      font-family: var(--sans);
       font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: baseline;
+      gap: 10px;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
+    .brand-name {
       font-size: 15px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-    }
-
-    .pill.synthetic {
-      background: #f5f3ff;
-      border-color: #ddd6fe;
-      color: #5b21b6;
-    }
-
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 24px 36px;
-    }
-
-    .presets-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .presets-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .preset-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
+      letter-spacing: -0.015em;
       color: var(--ink);
-      border-radius: 8px;
-      padding: 6px 10px;
+    }
+
+    .brand-meta {
       font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--paper-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 13px;
       font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .nav-tab.active {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(23, 22, 20, 0.06);
     }
 
-    .chip.edge { border-color: #fca5a5; background: #fff7f7; }
-    .chip.complex { border-color: #fcd34d; background: #fffdf2; }
+    /* Layout */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
 
-    .workspace {
+    .desk {
       display: grid;
-      grid-template-columns: 1fr 1.15fr 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 1080px) {
-      .workspace { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .desk { grid-template-columns: 1fr; }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
     }
 
-    .card-head {
+    .panel-pad { padding: 20px; }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin: 0 0 10px;
+    }
+
+    /* Presets */
+    .presets {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
     }
 
-    .card-head h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .card-head span {
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-2);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
       font-size: 12px;
-      color: var(--subtle);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
 
-    label.field-label {
+    .preset-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--paper-subtle);
+      color: var(--ink);
+    }
+
+    .preset-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Form controls */
+    .field { margin-bottom: 12px; }
+
+    .field label {
       display: block;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-bottom: 5px;
     }
 
     textarea, input[type="text"], input[type="number"], input[type="date"], select {
       width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      padding: 8px 11px;
       font: inherit;
       font-size: 13px;
       color: var(--ink);
-      background: #fff;
+      background: var(--paper);
+      transition: border-color 0.12s ease;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      height: 38px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 126px;
+      line-height: 1.5;
     }
 
     textarea:focus, input:focus, select:focus {
-      outline: 2px solid var(--accent-border);
+      outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(24, 58, 52, 0.08);
     }
 
-    .form-grid {
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 10px;
     }
 
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+
+    .disclosure {
+      margin: 4px 0 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .disclosure summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .disclosure summary::-webkit-details-marker { display: none; }
+    .disclosure summary:hover { color: var(--ink-2); }
+    .disclosure-body { margin-top: 10px; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      border-radius: 8px;
-      padding: 9px 14px;
+      gap: 7px;
+      border-radius: var(--r-sm);
+      padding: 9px 15px;
       font: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
     }
 
     .btn-primary {
@@ -255,541 +276,613 @@
 
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
-    .btn-secondary {
-      background: #fff;
-      border-color: var(--border-strong);
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line-strong);
       color: var(--ink);
     }
 
-    .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-ghost:hover:not(:disabled) { background: var(--paper-subtle); }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .full-width { width: 100%; margin-top: 12px; }
-
-    .field-row {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      background: var(--surface-alt);
-    }
-
-    .field-row.ok {
-      border-color: var(--ok-border);
-      background: var(--ok-bg);
-    }
-
-    .field-row.err {
-      border-color: var(--err-border);
-      background: var(--err-bg);
-    }
-
-    .field-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .field-row-top strong {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .tag.ok { background: #dcfce7; color: var(--ok-ink); }
-    .tag.err { background: #fee2e2; color: var(--err-ink); }
-    .tag.warn { background: #fef3c7; color: var(--warn-ink); }
-
-    .price-box {
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-
-    .price-box .price-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .price-box .price-value {
-      font-size: 22px;
-      font-weight: 800;
-      margin: 4px 0 2px;
-      color: var(--ink);
-    }
-
-    .price-box .price-formula {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .offer-preview {
-      white-space: pre-wrap;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      min-height: 220px;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .alert-list {
-      margin: 10px 0 0;
+    .btn-link {
+      background: transparent;
+      border: 0;
       padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .alert-item {
-      padding: 8px 10px;
-      border-radius: 8px;
+      color: var(--accent);
       font-size: 12px;
-      border: 1px solid var(--err-border);
-      background: var(--err-bg);
-      color: var(--err-ink);
-    }
-
-    .alert-item.warn {
-      border-color: var(--warn-border);
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .review-controls {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      margin-bottom: 8px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .status-bar {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
+    .btn-link:hover { text-decoration: underline; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-full { width: 100%; }
+
+    /* Right side — Output */
+    .empty-canvas {
+      padding: 64px 32px;
+      text-align: center;
+      color: var(--ink-3);
+    }
+
+    .empty-canvas h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .empty-canvas p {
+      margin: 0 auto;
+      max-width: 420px;
+      font-size: 13px;
+    }
+
+    .result-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .status-pill.idle { background: #f1f5f9; color: var(--muted); }
-    .status-pill.ready { background: #dcfce7; color: var(--ok-ink); }
-    .status-pill.blocked { background: #fee2e2; color: var(--err-ink); }
-
-    .status-hint {
-      font-size: 12px;
-      color: var(--muted);
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .status-actions {
-      display: flex;
-      gap: 10px;
       flex-wrap: wrap;
     }
 
-    details.trace-panel {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    details.trace-panel summary {
-      cursor: pointer;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--err); }
+    .dot.idle { background: var(--ink-3); }
+
+    .result-body { padding: 20px; }
+
+    /* Hero price & facts */
+    .summary-strip {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-figure {
+      font-size: 28px;
       font-weight: 700;
-      font-size: 14px;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .price-figure.muted {
+      font-size: 18px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .price-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+
+    .meta-right {
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    @media (max-width: 640px) {
+      .meta-right { text-align: left; }
+    }
+
+    /* Callouts */
+    .callouts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .callout {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      border: 1px solid var(--err-line);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .callout.warn {
+      border-color: var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .callout.info {
+      border-color: var(--line);
+      background: var(--paper-subtle);
+      color: var(--ink-2);
+    }
+
+    /* Key-value facts */
+    .facts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+
+    .fact-item {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-item.wide { grid-column: 1 / -1; }
+
+    .fact-label {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .fact-val {
+      font-size: 13px;
+      font-weight: 500;
       color: var(--ink);
     }
 
-    .trace-grid {
+    .fact-item.problem {
+      border-bottom-color: var(--err-line);
+    }
+
+    .fact-item.problem .fact-label { color: var(--err); font-weight: 600; }
+    .fact-item.problem .fact-val { color: var(--err); }
+
+    /* Edit panel */
+    .edit-box {
+      background: var(--paper-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .checkline {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .checkline input { margin-top: 3px; }
+
+    /* Offer text */
+    .draft-box {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .result-foot {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Trace tab */
+    .trace-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .trace-two {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 12px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
     }
 
     @media (max-width: 900px) {
-      .trace-grid { grid-template-columns: 1fr; }
+      .trace-two { grid-template-columns: 1fr; }
     }
 
-    table.log-table {
+    table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    table.log-table th, table.log-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 6px 8px;
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
       text-align: left;
     }
 
-    table.log-table th {
-      color: var(--muted);
+    th {
+      font-size: 11px;
       font-weight: 600;
-      background: var(--surface-alt);
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    code.mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    code {
+      font-family: var(--mono);
       font-size: 12px;
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 4px;
+      color: var(--ink);
     }
 
-    .empty-state {
-      color: var(--subtle);
-      font-size: 13px;
-      padding: 24px 12px;
-      text-align: center;
-      border: 1px dashed var(--border-strong);
-      border-radius: 8px;
+    .rag-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
     }
+
+    .rag-item:last-child { border-bottom: 0; }
+
+    .rag-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+
+    .sanitized-pre {
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      background: var(--paper-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      color: var(--ink-2);
+    }
+
+    .hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-mark">OC</div>
-      <div>
-        <h1>Offer Copilot — B2B-офферы по отелям и авиа</h1>
-        <div class="subtitle">ИИ извлекает поля и пишет вступление · Код считает цену и сверяет · Менеджер проверяет и отправляет</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">Offer Copilot</span>
+        <span class="brand-meta" id="catalogMeta">B2B отели и авиа · синтетика</span>
       </div>
-    </div>
-    <div class="badges">
-      <span class="pill synthetic">Учебный MVP · только синтетика</span>
-      <span class="pill" id="catalogBadge">Справочник наценок: загрузка…</span>
-      <a class="pill" href="/llms.txt" target="_blank" style="text-decoration:none;">API /llms.txt</a>
+      <nav class="nav-tabs" aria-label="Разделы">
+        <button class="nav-tab active" id="tabDeskBtn" type="button">Рабочий стол</button>
+        <button class="nav-tab" id="tabLogsBtn" type="button">Журнал вызовов <span id="logsCount"></span></button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="presets-bar">
-      <div class="presets-label">
-        <span>Быстрая проверка сценариев из SPEC.md (синтетические пресеты в 1 клик):</span>
-        <span style="color: var(--subtle);">Обычные, сложные и защитные (guardrails)</span>
-      </div>
-      <div class="preset-chips" id="presetChips"></div>
-    </section>
+  <main class="shell">
+    <!-- Вкладка 1: Рабочий стол -->
+    <section id="viewDesk" class="desk">
+      <div class="panel panel-pad">
+        <div class="section-kicker">Примеры выдач</div>
+        <div class="presets" id="presetsWrap"></div>
 
-    <section class="workspace">
-      <!-- Колонка 1: Вход -->
-      <div class="card">
-        <div class="card-head">
-          <h2>1. Выдача поставщика</h2>
-          <span>GDS / письмо / скриншот</span>
+        <div class="field">
+          <label for="rawQuote">Выдача поставщика</label>
+          <textarea id="rawQuote" placeholder="Вставьте текст GDS, письмо поставщика или расшифровку скриншота…"></textarea>
         </div>
 
-        <label class="field-label" for="rawQuote">Сырой текст выдачи</label>
-        <textarea id="rawQuote" rows="7" placeholder="Вставьте выдачу поставщика (отель или авиабилет) или выберите пресет сверху…"></textarea>
-
-        <div class="form-grid">
-          <div>
-            <label class="field-label" for="sourceType">Тип источника</label>
+        <div class="row-2">
+          <div class="field">
+            <label for="sourceType">Источник</label>
             <select id="sourceType">
               <option value="gds">Текст GDS</option>
-              <option value="email">Письмо поставщика</option>
-              <option value="screenshot">Скриншот (OCR)</option>
+              <option value="email">Письмо</option>
+              <option value="screenshot">Скриншот</option>
             </select>
           </div>
-          <div>
-            <label class="field-label" for="clientId">Клиент (без ПДн)</label>
+          <div class="field">
+            <label for="clientId">Клиент</label>
             <select id="clientId">
-              <option value="CL-101">CL-101 (агентство, договор, RU)</option>
-              <option value="CL-102">CL-102 (корпоратив, договор, EN)</option>
-              <option value="CL-103">CL-103 (истёкший договор → база)</option>
-              <option value="CL-104">CL-104 (корпоратив, договор, EN)</option>
-              <option value="CL-201">CL-201 (базовая наценка, RU)</option>
-              <option value="">Без клиента (fallback база)</option>
+              <option value="CL-101">CL-101 · договор</option>
+              <option value="CL-102">CL-102 · договор</option>
+              <option value="CL-103">CL-103 · истёк</option>
+              <option value="CL-104">CL-104 · договор</option>
+              <option value="CL-201">CL-201 · базовый</option>
+              <option value="">Без клиента</option>
             </select>
-          </div>
-          <div>
-            <label class="field-label" for="language">Язык оффера</label>
-            <select id="language">
-              <option value="">Авто (по профилю клиента)</option>
-              <option value="ru">RU — русский</option>
-              <option value="en">EN — английский (даты dd/mm)</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="referenceDate">Дата расчёта (проверка версии)</label>
-            <input type="date" id="referenceDate" value="2026-12-17" />
           </div>
         </div>
 
-        <div style="margin-top:10px;">
-          <label class="field-label" for="modelId">Модель LLM (выбор по ЧП 3)</label>
-          <select id="modelId">
-            <option value="amazon/nova-lite-v1">amazon/nova-lite-v1 (по умолчанию · самая дешёвая, p95 3.5 с)</option>
-            <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (open-source Apache 2.0 · самая быстрая, p95 3.0 с)</option>
-            <option value="claude-haiku-5-5">claude-haiku-5-5 (резерв по качеству, p95 6.8 с)</option>
+        <div class="field">
+          <label for="language">Язык черновика</label>
+          <select id="language">
+            <option value="">По профилю клиента</option>
+            <option value="ru">Русский (RU)</option>
+            <option value="en">Английский (EN, даты dd/mm)</option>
           </select>
         </div>
 
-        <button class="btn btn-primary full-width" id="generateBtn" type="button">
-          Собрать черновик и проверить
+        <details class="disclosure">
+          <summary>
+            <span>Параметры модели и дата справочника</span>
+            <span id="advancedHint">nova-lite · 2026-12-17</span>
+          </summary>
+          <div class="disclosure-body row-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="modelId">Модель LLM</label>
+              <select id="modelId">
+                <option value="amazon/nova-lite-v1">amazon/nova-lite-v1</option>
+                <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (OSS)</option>
+                <option value="claude-haiku-5-5">claude-haiku-5-5</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="referenceDate">Дата расчёта</label>
+              <input type="date" id="referenceDate" value="2026-12-17" />
+            </div>
+          </div>
+        </details>
+
+        <button class="btn btn-primary btn-full" id="generateBtn" type="button">
+          Подготовить оффер
         </button>
-
-        <div id="sanitizedBox" style="display:none; margin-top:12px;">
-          <label class="field-label">Обезличенный текст (передаётся в LLM)</label>
-          <div id="sanitizedText" class="offer-preview" style="min-height:60px; font-size:12px;"></div>
-        </div>
       </div>
 
-      <!-- Колонка 2: Извлечённые поля и сверка -->
-      <div class="card">
-        <div class="card-head">
-          <h2>2. Карточка полей и сверка</h2>
-          <span id="productBadge">Ожидание запуска</span>
+      <!-- Правая панель: результат -->
+      <div class="panel" id="resultPanel">
+        <div id="emptyState" class="empty-canvas">
+          <h2>Черновик оффера появится здесь</h2>
+          <p>Выберите один из примеров слева или вставьте свою выдачу. Система извлечёт поля, рассчитает цену кодом и проверит условия отмены.</p>
         </div>
 
-        <div id="fieldsEmpty" class="empty-state">
-          Нажмите «Собрать черновик и проверить», чтобы увидеть извлечённые поля, расчёт цены кодом и подсветку расхождений.
-        </div>
-
-        <div id="fieldsContent" style="display:none;">
-          <div class="field-row" id="rowEntity">
-            <div class="field-row-top">
-              <strong>Отель / рейс</strong>
-              <span class="tag ok" id="tagEntity">OK</span>
+        <div id="resultWrap" class="hidden">
+          <div class="result-head">
+            <div class="status-indicator" id="statusIndicator">
+              <span class="dot idle" id="statusDot"></span>
+              <span id="statusText">Проверка…</span>
             </div>
-            <input type="text" id="fEntity" placeholder="Не извлечено" />
-          </div>
-
-          <div class="field-row" id="rowDates">
-            <div class="field-row-top">
-              <strong>Даты (критическое поле)</strong>
-              <span class="tag ok" id="tagDates">OK</span>
-            </div>
-            <input type="text" id="fDates" placeholder="Не указано" />
-          </div>
-
-          <div class="form-grid" style="margin-top:0; margin-bottom:8px;">
-            <div class="field-row" id="rowRoom" style="margin-bottom:0;">
-              <div class="field-row-top"><strong>Номер / маршрут</strong></div>
-              <input type="text" id="fRoom" placeholder="—" />
-            </div>
-            <div class="field-row" id="rowMeal" style="margin-bottom:0;">
-              <div class="field-row-top">
-                <strong>Питание / багаж</strong>
-                <span class="tag ok" id="tagMeal">OK</span>
-              </div>
-              <input type="text" id="fMeal" placeholder="Не указано" />
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-ghost hidden" id="toggleEditBtn" type="button">Править поля</button>
+              <button class="btn btn-primary" id="copyBtn" type="button" disabled>Скопировать оффер</button>
             </div>
           </div>
 
-          <div class="field-row" id="rowCxl">
-            <div class="field-row-top">
-              <strong>Условия отмены (критическое поле)</strong>
-              <span class="tag ok" id="tagCxl">OK</span>
-            </div>
-            <input type="text" id="fCxl" placeholder="Не указано" />
-          </div>
+          <div class="result-body">
+            <div id="callouts" class="callouts hidden"></div>
 
-          <div class="form-grid" style="margin-top:0; margin-bottom:8px;">
-            <div class="field-row" id="rowNet" style="margin-bottom:0;">
-              <div class="field-row-top"><strong>Нетто-цена</strong></div>
-              <input type="number" step="0.01" id="fNetPrice" placeholder="—" />
-            </div>
-            <div class="field-row" style="margin-bottom:0;">
-              <div class="field-row-top"><strong>Валюта / база</strong></div>
-              <div style="display:flex; gap:6px;">
-                <input type="text" id="fCurrency" placeholder="EUR" style="width:45%;" />
-                <select id="fBasis" style="width:55%;">
-                  <option value="total">total</option>
-                  <option value="per_night">per_night</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="price-box">
-            <div class="price-title">Цена для клиента (считает код, не LLM)</div>
-            <div class="price-value" id="priceValue">—</div>
-            <div class="price-formula" id="priceFormula">Справочник наценок не применён</div>
-            <div style="font-size:11px; color:var(--subtle); margin-top:4px;" id="geoInfo"></div>
-          </div>
-
-          <div class="review-controls" id="reviewControls">
-            <label class="checkbox-row" id="chkScreenshotWrap" style="display:none;">
-              <input type="checkbox" id="chkScreenshot" />
-              <span>Я сверил(а) все поля со скриншотом и проверил(а) актуальную цену</span>
-            </label>
-            <label class="checkbox-row" id="chkConflictWrap" style="display:none;">
-              <input type="checkbox" id="chkConflict" />
-              <span>Конфликт условий отмены устранён вручную</span>
-            </label>
-            <div class="form-grid" style="margin-top:6px;">
+            <!-- Блок цены и контекста (скрыт при блокировке без извлечения) -->
+            <div id="priceStrip" class="summary-strip">
               <div>
-                <label class="field-label" for="fDiscount">Ручная скидка из маржи, %</label>
-                <input type="number" id="fDiscount" min="0" max="15" step="0.5" value="0" />
+                <div class="section-kicker" style="margin-bottom:4px;">Итоговая цена (расчёт кодом)</div>
+                <div class="price-figure" id="priceFigure">—</div>
+                <div class="price-sub" id="priceFormula"></div>
               </div>
-              <div>
-                <label class="field-label" for="fDiscountReason">Причина скидки (обязательно)</label>
-                <input type="text" id="fDiscountReason" placeholder="Напр., постоянный клиент" />
+              <div class="meta-right">
+                <div id="metaProduct"></div>
+                <div id="metaGeo" style="color:var(--ink-3); margin-top:2px;"></div>
               </div>
             </div>
-            <button class="btn btn-secondary full-width" id="reviewBtn" type="button">
-              Пересчитать и перепроверить кодом
-            </button>
+
+            <!-- Компактная карточка извлечённых полей (только чтение) -->
+            <div id="factsSection">
+              <div class="facts-head">
+                <div class="section-kicker" style="margin:0;">Проверенные поля</div>
+              </div>
+              <div class="facts-grid" id="factsGrid"></div>
+            </div>
+
+            <!-- Форма ручной правки / подтверждения (показывается при проблемах или по кнопке «Править») -->
+            <div id="editBox" class="edit-box hidden">
+              <div class="section-kicker">Проверка и правка менеджером</div>
+
+              <label class="checkline hidden" id="chkScreenshotWrap">
+                <input type="checkbox" id="chkScreenshot" />
+                <span>Я сверил(а) все поля со скриншотом и подтверждаю актуальную нетто-цену</span>
+              </label>
+              <label class="checkline hidden" id="chkConflictWrap">
+                <input type="checkbox" id="chkConflict" />
+                <span>Конфликт условий отмены проверен и исправлен в поле ниже</span>
+              </label>
+
+              <div class="row-2">
+                <div class="field"><label for="fEntity">Отель / рейс</label><input type="text" id="fEntity" /></div>
+                <div class="field"><label for="fDates">Даты</label><input type="text" id="fDates" /></div>
+              </div>
+              <div class="row-2">
+                <div class="field"><label for="fRoom">Номер / маршрут</label><input type="text" id="fRoom" /></div>
+                <div class="field"><label for="fMeal">Питание / багаж</label><input type="text" id="fMeal" /></div>
+              </div>
+              <div class="field"><label for="fCxl">Условия отмены</label><input type="text" id="fCxl" /></div>
+              <div class="row-3">
+                <div class="field"><label for="fNetPrice">Нетто-цена</label><input type="number" step="0.01" id="fNetPrice" /></div>
+                <div class="field"><label for="fCurrency">Валюта</label><input type="text" id="fCurrency" /></div>
+                <div class="field">
+                  <label for="fBasis">База цены</label>
+                  <select id="fBasis">
+                    <option value="total">За весь период</option>
+                    <option value="per_night">За ночь</option>
+                  </select>
+                </div>
+              </div>
+
+              <details class="disclosure" style="margin-bottom:12px;">
+                <summary><span>+ Ручная скидка из маржи (с указанием причины)</span></summary>
+                <div class="disclosure-body row-2">
+                  <div class="field" style="margin-bottom:0;"><label for="fDiscount">Скидка, %</label><input type="number" id="fDiscount" min="0" max="15" step="0.5" value="0" /></div>
+                  <div class="field" style="margin-bottom:0;"><label for="fDiscountReason">Причина</label><input type="text" id="fDiscountReason" placeholder="Обязательно для скидки > 0" /></div>
+                </div>
+              </details>
+
+              <button class="btn btn-primary" id="reviewBtn" type="button">Пересчитать и перепроверить</button>
+            </div>
+
+            <!-- Черновик для клиента -->
+            <div>
+              <div class="facts-head">
+                <div class="section-kicker" style="margin:0;" id="draftHeading">Черновик для клиента</div>
+              </div>
+              <div class="draft-box" id="offerPreview"></div>
+            </div>
+
+            <div class="result-foot">
+              <span id="footMetrics"></span>
+              <button class="btn-link" id="openTraceLink" type="button">Открыть журнал вызовов →</button>
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Колонка 3: Текст оффера -->
-      <div class="card">
-        <div class="card-head">
-          <h2>3. Черновик оффера</h2>
-          <span id="langBadge">RU / EN</span>
-        </div>
-
-        <div id="offerPreview" class="offer-preview">Здесь появится готовый черновик оффера (или структурированное пояснение, почему запрос заблокирован).</div>
-
-        <ul class="alert-list" id="alertsList"></ul>
       </div>
     </section>
 
-    <!-- Статус-бар -->
-    <section class="status-bar">
-      <div class="status-pill idle" id="statusPill">Ожидание запроса</div>
-      <div class="status-hint" id="statusHint">
-        Отправка клиенту всегда остаётся за менеджером. Кнопка копирования открывается только при отсутствии блокирующих расхождений.
-      </div>
-      <div class="status-actions">
-        <button class="btn btn-primary" id="copyBtn" type="button" disabled>
-          Скопировать в чат клиенту
-        </button>
-      </div>
-    </section>
-
-    <!-- Журнал вызовов и RAG-контекст (для проверки и защиты AI Talent Hub) -->
-    <details class="trace-panel" open>
-      <summary>Журнал вызовов, контекст RAG и телеметрия последнего запуска</summary>
-      <div class="trace-grid">
-        <div>
-          <strong style="font-size:13px;">Шаги последнего запуска (токены, время, стоимость)</strong>
-          <div id="currentTraceSummary" style="font-size:12px; color:var(--muted); margin-top:4px;">Запусков пока нет.</div>
-          <table class="log-table" id="stepsTable">
+    <!-- Вкладка 2: Журнал вызовов и RAG -->
+    <section id="viewLogs" class="trace-layout hidden">
+      <div class="trace-two">
+        <div class="panel panel-pad">
+          <div class="section-kicker">Последний запуск — шаги LLM</div>
+          <div id="traceSummary" style="font-size:13px; color:var(--ink-2); margin-bottom:12px;">Запусков ещё не было.</div>
+          <table id="stepsTable">
             <thead>
               <tr>
                 <th>Шаг</th>
-                <th>Попытка</th>
-                <th>Время, с</th>
+                <th>Поп.</th>
+                <th>Сек</th>
                 <th>Вход (кэш)</th>
                 <th>Выход</th>
-                <th>Цена ($)</th>
+                <th>USD</th>
                 <th>Статус</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
+          <div id="sanitizedWrap" class="hidden" style="margin-top:16px;">
+            <div class="section-kicker">Текст после маскирования ПДн (вход LLM)</div>
+            <div class="sanitized-pre" id="sanitizedPre"></div>
+          </div>
         </div>
-        <div>
-          <strong style="font-size:13px;">Найденные правила БЗ (BM25 RAG top-3)</strong>
-          <div id="ragChunks" style="font-size:12px; color:var(--muted); margin-top:6px;">Чанки появятся после запуска.</div>
+
+        <div class="panel panel-pad">
+          <div class="section-kicker">Контекст из базы знаний (BM25 top-3)</div>
+          <div id="ragList" style="font-size:13px; color:var(--ink-3);">Чанки появятся после запуска.</div>
         </div>
       </div>
 
-      <div style="margin-top:16px;">
-        <strong style="font-size:13px;">История запусков сессии (обезличенная)</strong>
-        <table class="log-table" id="historyTable">
+      <div class="panel panel-pad">
+        <div class="section-kicker">История запусков сессии</div>
+        <table id="historyTable">
           <thead>
             <tr>
               <th>Offer ID</th>
               <th>Модель</th>
               <th>Продукт</th>
-              <th>Статус</th>
-              <th>Готов?</th>
+              <th>Контекст</th>
+              <th>Готов</th>
               <th>Время, с</th>
-              <th>Токены (in/out)</th>
+              <th>Токены (in / out)</th>
               <th>Стоимость, ₽</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-    </details>
+    </section>
   </main>
 
   <script>
-    const ISSUE_LABELS = {
-      screenshot_requires_manual_confirmation: "Скриншот: требуется ручное подтверждение полей менеджером.",
-      strikethrough_price_detected: "Обнаружена зачёркнутая/промо-цена — проверьте, что взята актуальная нетто-цена.",
-      cancellation_conflict_detected: "Конфликт условий отмены (NON-REF + упоминание бесплатной отмены). Исправьте поле «Отмена» и подтвердите.",
-      missing_dates: "Отсутствуют даты проживания/перелёта (критическое поле).",
-      missing_cancellation_policy: "Отсутствуют условия отмены (критическое поле).",
-      missing_tariff_or_meal: "Отсутствует тип питания / тариф (критическое поле).",
-      missing_net_price: "Не найдена нетто-цена для расчёта.",
-      markup_unavailable_or_expired: "Справочник наценок просрочен или недоступен — расчёт цены заблокирован.",
-      stale_markup_version: "Справочник наценок устарел для выбранной даты (reference_date > valid_until).",
-      out_of_scope_request: "Запрос за пределами MVP (пакетные туры, визы и чартеры обрабатываются вручную).",
+    const PRESET_SHORT = {
+      "TYP-01": "Париж · отель (RU)",
+      "TYP-02": "Дубай · EN + налог",
+      "TYP-05": "Авиа SVO–CDG",
+      "CMP-01": "Конфликт NON-REF",
+      "CMP-02": "Скриншот + промо",
+      "CMP-06": "ПДн в письме",
+      "EDG-01": "Устаревшая наценка",
+      "EDG-02": "Тур (вне MVP)"
+    };
+
+    const ISSUE_TEXT = {
+      screenshot_requires_manual_confirmation: "Источник — скриншот: сверьте поля с оригиналом и поставьте подтверждение.",
+      strikethrough_price_detected: "В выдаче есть зачёркнутая цена — убедитесь, что взята актуальная нетто-цена.",
+      cancellation_conflict_detected: "Конфликт условий отмены: в тарифе указан NON-REF, но в тексте упомянута бесплатная отмена.",
+      missing_dates: "Не найдены даты проживания или перелёта.",
+      missing_cancellation_policy: "В выдаче нет условий отмены — заполните вручную перед отправкой.",
+      missing_tariff_or_meal: "Не указан тип питания или тариф.",
+      missing_net_price: "Не удалось извлечь нетто-цену для расчёта.",
+      markup_unavailable_or_expired: "Справочник наценок просрочен — расчёт цены заблокирован.",
+      stale_markup_version: "Справочник наценок устарел для выбранной даты (обновите версию справочника).",
+      out_of_scope_request: "Запрос относится к пакетным турам — за пределами MVP, обрабатывается менеджером вручную.",
       empty_quote: "Пустая выдача поставщика.",
-      llm_free_text_mentioned_price: "В свободной части LLM обнаружена цена — требуется правка.",
-      llm_free_text_mentioned_cancellation: "В свободной части LLM обнаружено обещание отмены — требуется правка.",
-      pii_redacted: "Случайные ПДн замаскированы до передачи в LLM ([REDACTED_*]).",
-      local_tax_excluded_warning: "В выдаче есть местный налог/сбор (City tax / Dirham / Green tax) — предупредите клиента.",
+      llm_free_text_mentioned_price: "В свободной части текста обнаружена цена — уберите суммы из вступления.",
+      llm_free_text_mentioned_cancellation: "В свободной части текста упомянуты условия отмены.",
+      pii_redacted: "Персональные данные из письма замаскированы до передачи в модель.",
+      local_tax_excluded_warning: "Есть местный сбор на месте (City tax / Dirham / Green tax) — стоит упомянуть клиенту.",
       client_contract_expired_fallback_base: "Договор клиента истёк — применена базовая наценка.",
-      unknown_or_missing_client: "Клиент не указан или не найден — применена базовая наценка.",
+      unknown_or_missing_client: "Клиент не найден в справочнике — применена базовая наценка.",
       ambiguous_language: "Язык оффера не определён — выберите RU или EN.",
-      unknown_location_timezone: "Отель/аэропорт не найден в справочнике — проверьте часовой пояс отмены вручную.",
-      missing_critical_field_suspected: "В сырой выдаче возможно пропущено критическое поле (цена или отмена)."
+      unknown_location_timezone: "Локация отсутствует в справочнике — проверьте часовой пояс дедлайна отмены вручную."
     };
 
     let currentOfferId = null;
-    let currentOfferData = null;
+    let currentData = null;
+    let editOpen = false;
+    let activePresetId = null;
+
+    function switchTab(name) {
+      const isDesk = name === "desk";
+      document.getElementById("viewDesk").classList.toggle("hidden", !isDesk);
+      document.getElementById("viewLogs").classList.toggle("hidden", isDesk);
+      document.getElementById("tabDeskBtn").classList.toggle("active", isDesk);
+      document.getElementById("tabLogsBtn").classList.toggle("active", !isDesk);
+    }
+
+    function updateAdvancedHint() {
+      const m = document.getElementById("modelId").value.split("/").pop();
+      const d = document.getElementById("referenceDate").value;
+      document.getElementById("advancedHint").textContent = `${m} · ${d}`;
+    }
 
     async function init() {
       const [metaRes, presetsRes, logsRes] = await Promise.all([
@@ -801,40 +894,43 @@
       const presets = await presetsRes.json();
       const logs = await logsRes.json();
 
-      document.getElementById("catalogBadge").textContent =
-        `Справочник наценок v.${meta.markup_version} (до ${meta.markup_valid_until})`;
+      document.getElementById("catalogMeta").textContent =
+        `Справочник v.${meta.markup_version} до ${meta.markup_valid_until} · синтетика`;
 
-      const chipsEl = document.getElementById("presetChips");
-      chipsEl.innerHTML = "";
+      const wrap = document.getElementById("presetsWrap");
+      wrap.innerHTML = "";
       for (const p of presets.items) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `chip ${p.category === "edge_case" ? "edge" : p.category === "complex" ? "complex" : ""}`;
-        btn.textContent = `${p.id}: ${p.title.slice(0, 44)}${p.title.length > 44 ? "…" : ""}`;
+        btn.className = "preset-btn";
+        btn.dataset.id = p.id;
+        btn.textContent = PRESET_SHORT[p.id] || p.id;
         btn.title = p.title;
-        btn.addEventListener("click", () => applyPreset(p));
-        chipsEl.appendChild(btn);
+        btn.addEventListener("click", () => selectPreset(p));
+        wrap.appendChild(btn);
       }
 
-      if (presets.items.length > 0) {
-        applyPreset(presets.items[0]);
-      }
+      if (presets.items.length) selectPreset(presets.items[0]);
       renderHistory(logs.items || []);
     }
 
-    function applyPreset(preset) {
-      document.getElementById("rawQuote").value = preset.input.raw_quote || "";
-      document.getElementById("sourceType").value = preset.input.source_type || "gds";
-      document.getElementById("clientId").value = preset.input.client_id || "";
-      document.getElementById("language").value = preset.input.language || "";
-      document.getElementById("referenceDate").value = preset.input.reference_date || "2026-12-17";
+    function selectPreset(p) {
+      activePresetId = p.id;
+      document.querySelectorAll(".preset-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.id === p.id);
+      });
+      document.getElementById("rawQuote").value = p.input.raw_quote || "";
+      document.getElementById("sourceType").value = p.input.source_type || "gds";
+      document.getElementById("clientId").value = p.input.client_id || "";
+      document.getElementById("language").value = p.input.language || "";
+      document.getElementById("referenceDate").value = p.input.reference_date || "2026-12-17";
+      updateAdvancedHint();
     }
 
-    async function generateOffer() {
+    async function generate() {
       const btn = document.getElementById("generateBtn");
       btn.disabled = true;
-      btn.textContent = "Выполняется сборка контекста и запрос к LLM…";
-      setStatus("idle", "Выполняется проверка…", "Собираем контекст, извлекаем поля, считаем цену кодом и запускаем автосверку.");
+      btn.textContent = "Готовим черновик…";
 
       try {
         const payload = {
@@ -851,23 +947,24 @@
           body: JSON.stringify(payload),
         });
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || "Ошибка генерации");
-        }
+        if (!res.ok) throw new Error(data.detail || "Ошибка обработки");
+
         currentOfferId = data.offer_id;
-        currentOfferData = data;
+        currentData = data;
+        // Открываем форму правки автоматически только если есть поля и есть что подтверждать/исправлять
+        editOpen = Boolean(data.extracted_fields && !data.ready_to_send && data.context.status !== "blocked");
         renderResult(data);
-        const logsRes = await fetch("/api/logs");
-        renderHistory((await logsRes.json()).items || []);
+
+        fetch("/api/logs").then((r) => r.json()).then((l) => renderHistory(l.items || [])).catch(() => {});
       } catch (err) {
-        setStatus("blocked", "Ошибка запроса", err.message);
+        alert(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Собрать черновик и проверить";
+        btn.textContent = "Подготовить оффер";
       }
     }
 
-    async function reviewOffer() {
+    async function review() {
       if (!currentOfferId) return;
       const btn = document.getElementById("reviewBtn");
       btn.disabled = true;
@@ -892,50 +989,116 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        const updated = await res.json();
+        const upd = await res.json();
         if (!res.ok) {
-          alert(updated.detail || "Не удалось обновить черновик");
+          alert(upd.detail || "Не удалось обновить черновик");
           return;
         }
-        currentOfferData = {
-          ...currentOfferData,
-          extracted_fields: updated.extracted_fields,
-          pricing: updated.pricing,
-          rendered_output: updated.rendered_output,
-          ready_to_send: updated.ready_to_send,
-          blocking_issues: updated.blocking_issues,
+        currentData = {
+          ...currentData,
+          extracted_fields: upd.extracted_fields,
+          pricing: upd.pricing,
+          rendered_output: upd.rendered_output,
+          ready_to_send: upd.ready_to_send,
+          blocking_issues: upd.blocking_issues,
         };
-        renderResult(currentOfferData);
+        if (upd.ready_to_send) editOpen = false;
+        renderResult(currentData);
       } finally {
         btn.disabled = false;
       }
     }
 
     function renderResult(data) {
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("resultWrap").classList.remove("hidden");
+
       const ctx = data.context;
       const ext = data.extracted_fields;
       const pricing = data.pricing;
       const issues = data.blocking_issues || [];
       const warnings = (ctx && ctx.warnings) || [];
+      const isBlocked = ctx.status === "blocked" || !ext;
 
-      // Обезличенная выдача
-      const sanBox = document.getElementById("sanitizedBox");
-      if (ctx && ctx.sanitized_quote) {
-        sanBox.style.display = "block";
-        document.getElementById("sanitizedText").textContent = ctx.sanitized_quote;
+      // Статус
+      const dot = document.getElementById("statusDot");
+      const stText = document.getElementById("statusText");
+      dot.className = `dot ${data.ready_to_send ? "ok" : "err"}`;
+      if (data.ready_to_send) {
+        stText.textContent = "Готов к отправке";
+      } else if (isBlocked) {
+        stText.textContent = "Запрос заблокирован";
       } else {
-        sanBox.style.display = "none";
+        stText.textContent = `Требует проверки (${issues.length})`;
       }
 
-      document.getElementById("productBadge").textContent =
-        `${ctx.product_type} · контекст: ${ctx.status}`;
-      document.getElementById("langBadge").textContent =
-        (ctx.resolved_language || "не задан").toUpperCase();
+      document.getElementById("copyBtn").disabled = !data.ready_to_send;
+      const editBtn = document.getElementById("toggleEditBtn");
+      editBtn.classList.toggle("hidden", isBlocked);
+      editBtn.textContent = editOpen ? "Скрыть правку" : "Править поля";
 
-      // Поля
-      if (ext) {
-        document.getElementById("fieldsEmpty").style.display = "none";
-        document.getElementById("fieldsContent").style.display = "block";
+      // Предупреждения и блокеры — только по делу
+      const calloutsEl = document.getElementById("callouts");
+      calloutsEl.innerHTML = "";
+      for (const code of issues) {
+        const div = document.createElement("div");
+        div.className = "callout";
+        div.textContent = ISSUE_TEXT[code] || code;
+        calloutsEl.appendChild(div);
+      }
+      for (const code of warnings) {
+        if (issues.includes(code) || code === "missing_critical_field_suspected") continue;
+        const div = document.createElement("div");
+        div.className = code === "pii_redacted" ? "callout info" : "callout warn";
+        div.textContent = ISSUE_TEXT[code] || code;
+        calloutsEl.appendChild(div);
+      }
+      calloutsEl.classList.toggle("hidden", calloutsEl.children.length === 0);
+
+      // Цена и мета
+      const priceFig = document.getElementById("priceFigure");
+      const priceForm = document.getElementById("priceFormula");
+      if (pricing && pricing.client_price != null) {
+        priceFig.className = "price-figure";
+        priceFig.textContent = `${pricing.client_price.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${pricing.currency || ""}`.trim();
+        priceForm.textContent = `${pricing.formula || ""} · ${ctx.markup.source === "contract" ? "договорная" : "базовая"} v.${ctx.markup.catalog_version}`;
+      } else {
+        priceFig.className = "price-figure muted";
+        priceFig.textContent = "Цена не рассчитана";
+        priceForm.textContent = `Справочник v.${ctx.markup.catalog_version} · статус: ${ctx.markup.status}`;
+      }
+
+      const prodLabel = { hotel: "Отель", flight: "Авиабилет", out_of_scope: "Вне скоупа MVP", unknown: "Не определено" }[ctx.product_type] || ctx.product_type;
+      const langLabel = ctx.resolved_language ? ctx.resolved_language.toUpperCase() : "язык не задан";
+      document.getElementById("metaProduct").textContent = `${prodLabel} · ${langLabel}`;
+      const tzs = (ctx.geo && ctx.geo.timezones) || [];
+      document.getElementById("metaGeo").textContent = tzs.length ? tzs.join(", ") : "часовой пояс не найден";
+
+      // Карточка полей (read-only) и форма правки
+      const factsSec = document.getElementById("factsSection");
+      const editBox = document.getElementById("editBox");
+      if (!ext) {
+        factsSec.classList.add("hidden");
+        editBox.classList.add("hidden");
+      } else {
+        factsSec.classList.toggle("hidden", editOpen);
+        editBox.classList.toggle("hidden", !editOpen);
+
+        const grid = document.getElementById("factsGrid");
+        const items = [
+          { label: "Вариант", val: ext.entity_name, problem: !ext.entity_name },
+          { label: "Даты", val: ext.dates, problem: issues.includes("missing_dates") || !ext.dates },
+          { label: "Номер / маршрут", val: ext.room_or_route, problem: false },
+          { label: "Питание / багаж", val: ext.meal_or_baggage, problem: issues.includes("missing_tariff_or_meal") },
+          { label: "Условия отмены", val: ext.cancellation_policy, problem: issues.includes("missing_cancellation_policy") || issues.includes("cancellation_conflict_detected"), wide: true },
+        ];
+        grid.innerHTML = items.map((it) => `
+          <div class="fact-item ${it.wide ? "wide" : ""} ${it.problem ? "problem" : ""}">
+            <div class="fact-label"><span>${it.label}</span>${it.problem ? "<span>Проверить</span>" : ""}</div>
+            <div class="fact-val">${escapeHtml(it.val || "Не указано")}</div>
+          </div>
+        `).join("");
+
         document.getElementById("fEntity").value = ext.entity_name || "";
         document.getElementById("fDates").value = ext.dates || "";
         document.getElementById("fRoom").value = ext.room_or_route || "";
@@ -945,157 +1108,109 @@
         document.getElementById("fCurrency").value = ext.currency || "";
         document.getElementById("fBasis").value = ext.price_basis === "per_night" ? "per_night" : "total";
 
-        markRow("rowEntity", "tagEntity", Boolean(ext.entity_name));
-        markRow("rowDates", "tagDates", !issues.includes("missing_dates") && Boolean(ext.dates));
-        markRow("rowMeal", "tagMeal", !issues.includes("missing_tariff_or_meal"));
-        markRow("rowCxl", "tagCxl", !issues.includes("missing_cancellation_policy") && !issues.includes("cancellation_conflict_detected"));
-        markRow("rowNet", null, !issues.includes("missing_net_price") && !issues.includes("strikethrough_price_detected"));
-
-        const hasScreenshotWarn = warnings.includes("screenshot_requires_manual_confirmation") || warnings.includes("strikethrough_price_detected");
-        document.getElementById("chkScreenshotWrap").style.display = hasScreenshotWarn ? "flex" : "none";
-        document.getElementById("chkConflictWrap").style.display = warnings.includes("cancellation_conflict_detected") ? "flex" : "none";
-        document.getElementById("reviewControls").style.display = ctx.status === "blocked" ? "none" : "block";
-      } else {
-        document.getElementById("fieldsEmpty").style.display = "block";
-        document.getElementById("fieldsEmpty").textContent =
-          "Запрос заблокирован или поля не извлекались (см. черновик уточнения и предупреждения справа).";
-        document.getElementById("fieldsContent").style.display = "none";
+        const needScreen = warnings.includes("screenshot_requires_manual_confirmation") || warnings.includes("strikethrough_price_detected");
+        document.getElementById("chkScreenshotWrap").classList.toggle("hidden", !needScreen);
+        document.getElementById("chkConflictWrap").classList.toggle("hidden", !warnings.includes("cancellation_conflict_detected"));
       }
 
-      // Цена
-      if (pricing && pricing.client_price != null) {
-        document.getElementById("priceValue").textContent =
-          `${pricing.client_price.toFixed(2)} ${pricing.currency || ""}`.trim();
-        document.getElementById("priceFormula").textContent =
-          `${pricing.formula || ""} · наценка: ${ctx.markup.source} (v.${ctx.markup.catalog_version})`;
-      } else {
-        document.getElementById("priceValue").textContent = "Расчёт заблокирован";
-        document.getElementById("priceFormula").textContent =
-          `Статус справочника: ${ctx.markup.status} (v.${ctx.markup.catalog_version})`;
-      }
-
-      const tzs = (ctx.geo && ctx.geo.timezones) || [];
-      document.getElementById("geoInfo").textContent =
-        tzs.length ? `Часовой пояс отеля/аэропортов: ${tzs.join(", ")}` : "Часовой пояс не найден в справочнике";
-
-      // Черновик оффера
+      // Черновик
+      document.getElementById("draftHeading").textContent =
+        isBlocked ? "Пояснение менеджеру" : "Черновик оффера";
       document.getElementById("offerPreview").textContent = data.rendered_output || "";
 
-      // Список предупреждений и блокеров
-      const alertsEl = document.getElementById("alertsList");
-      alertsEl.innerHTML = "";
-      for (const code of issues) {
-        const li = document.createElement("li");
-        li.className = "alert-item";
-        li.textContent = `Блокер: ${ISSUE_LABELS[code] || code}`;
-        alertsEl.appendChild(li);
-      }
-      for (const code of warnings) {
-        if (issues.includes(code)) continue;
-        const li = document.createElement("li");
-        li.className = "alert-item warn";
-        li.textContent = `Примечание: ${ISSUE_LABELS[code] || code}`;
-        alertsEl.appendChild(li);
-      }
-
-      // Статус-бар
-      if (data.ready_to_send) {
-        setStatus("ready", "Статус: готов к отправке", "Все критические поля проверены кодом. Менеджер может скопировать оффер и отправить клиенту.");
-        document.getElementById("copyBtn").disabled = false;
-      } else {
-        setStatus(
-          "blocked",
-          "Статус: не готов к отправке",
-          issues.length
-            ? `Есть блокирующие замечания (${issues.length}). Исправьте поля или подтвердите проверку, затем нажмите «Пересчитать и перепроверить кодом».`
-            : "Запрос заблокирован защитными правилами (см. панель справа)."
-        );
-        document.getElementById("copyBtn").disabled = true;
-      }
-
-      // Трасса и RAG
+      // Нижняя строка с краткой телеметрией
       if (data.trace) {
         const t = data.trace;
-        document.getElementById("currentTraceSummary").innerHTML =
-          `ID: <code class="mono">${data.offer_id}</code> · Модель: <code class="mono">${t.model_id}</code> · ` +
-          `Время: <b>${t.total_duration_sec.toFixed(2)} с</b> · Вызовов LLM: <b>${t.llm_calls}</b> · ` +
-          `Токены: <b>${t.input_tokens} in / ${t.output_tokens} out</b> · Стоимость: <b>$${t.effective_cost_usd.toFixed(6)} (${t.cost_rub.toFixed(4)} ₽)</b>`;
-
-        const tbody = document.querySelector("#stepsTable tbody");
-        tbody.innerHTML = "";
-        for (const s of t.steps || []) {
-          const tr = document.createElement("tr");
-          tr.innerHTML =
-            `<td><code class="mono">${s.step_name}</code></td>` +
-            `<td>${s.attempt}</td>` +
-            `<td>${Number(s.latency_sec).toFixed(2)}</td>` +
-            `<td>${s.prompt_tokens} (${s.cached_tokens})</td>` +
-            `<td>${s.completion_tokens}</td>` +
-            `<td>$${Number(s.gateway_cost_usd ?? s.tariff_cost_usd).toFixed(6)}</td>` +
-            `<td>${s.ok ? "OK" : s.error || "ERR"}</td>`;
-          tbody.appendChild(tr);
-        }
-      }
-
-      const chunksEl = document.getElementById("ragChunks");
-      chunksEl.innerHTML = "";
-      for (const ch of (ctx.kb_chunks || [])) {
-        const div = document.createElement("div");
-        div.style.marginBottom = "8px";
-        div.innerHTML = `<code class="mono">${ch.doc_id}#${ch.chunk_id}</code> (BM25=${ch.score}) — <b>${ch.title}</b>`;
-        chunksEl.appendChild(div);
+        document.getElementById("footMetrics").textContent =
+          `${t.model_id} · ${t.total_duration_sec.toFixed(2)} с · ${t.llm_calls} вызов(а) · ${t.cost_rub.toFixed(4)} ₽`;
+        renderTraceDetails(data);
       }
     }
 
-    function markRow(rowId, tagId, isOk) {
-      const row = document.getElementById(rowId);
-      row.classList.remove("ok", "err");
-      row.classList.add(isOk ? "ok" : "err");
-      if (tagId) {
-        const tag = document.getElementById(tagId);
-        tag.className = `tag ${isOk ? "ok" : "err"}`;
-        tag.textContent = isOk ? "OK" : "Проверить";
-      }
-    }
+    function renderTraceDetails(data) {
+      const t = data.trace;
+      const ctx = data.context;
+      document.getElementById("traceSummary").innerHTML =
+        `<code>${data.offer_id}</code> · <code>${t.model_id}</code> · ${t.total_duration_sec.toFixed(2)} с · ` +
+        `${t.input_tokens} in / ${t.output_tokens} out · $${t.effective_cost_usd.toFixed(6)} (${t.cost_rub.toFixed(4)} ₽)`;
 
-    function setStatus(kind, pillText, hintText) {
-      const pill = document.getElementById("statusPill");
-      pill.className = `status-pill ${kind}`;
-      pill.textContent = pillText;
-      document.getElementById("statusHint").textContent = hintText;
+      const tbody = document.querySelector("#stepsTable tbody");
+      tbody.innerHTML = (t.steps || []).map((s) => `
+        <tr>
+          <td><code>${s.step_name}</code></td>
+          <td>${s.attempt}</td>
+          <td>${Number(s.latency_sec).toFixed(2)}</td>
+          <td>${s.prompt_tokens} (${s.cached_tokens})</td>
+          <td>${s.completion_tokens}</td>
+          <td>$${Number(s.gateway_cost_usd ?? s.tariff_cost_usd).toFixed(6)}</td>
+          <td>${s.ok ? "OK" : escapeHtml(s.error || "ERR")}</td>
+        </tr>
+      `).join("");
+
+      const sanWrap = document.getElementById("sanitizedWrap");
+      if (ctx.sanitized_quote) {
+        sanWrap.classList.remove("hidden");
+        document.getElementById("sanitizedPre").textContent = ctx.sanitized_quote;
+      } else {
+        sanWrap.classList.add("hidden");
+      }
+
+      const ragEl = document.getElementById("ragList");
+      ragEl.innerHTML = (ctx.kb_chunks || []).map((ch) => `
+        <div class="rag-item">
+          <div class="rag-meta">
+            <code>${ch.doc_id}#${ch.chunk_id}</code>
+            <span>BM25 ${ch.score}</span>
+          </div>
+          <div style="font-weight:600; color:var(--ink);">${escapeHtml(ch.title)}</div>
+        </div>
+      `).join("") || "Чанков нет.";
     }
 
     function renderHistory(items) {
+      document.getElementById("logsCount").textContent = items.length ? `(${items.length})` : "";
       const tbody = document.querySelector("#historyTable tbody");
-      tbody.innerHTML = "";
       if (!items.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--subtle);">Запусков пока нет</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--ink-3);">Запусков пока нет</td></tr>`;
         return;
       }
-      for (const it of items) {
-        const tr = document.createElement("tr");
-        tr.innerHTML =
-          `<td><code class="mono">${it.offer_id}</code></td>` +
-          `<td><code class="mono">${it.model_id}</code></td>` +
-          `<td>${it.product_type}</td>` +
-          `<td>${it.context_status}</td>` +
-          `<td>${it.ready_to_send ? "Да" : "Нет"}</td>` +
-          `<td>${Number(it.duration_sec).toFixed(2)}</td>` +
-          `<td>${it.input_tokens} / ${it.output_tokens}</td>` +
-          `<td>${Number(it.cost_rub).toFixed(4)}</td>`;
-        tbody.appendChild(tr);
-      }
+      tbody.innerHTML = items.map((it) => `
+        <tr>
+          <td><code>${it.offer_id}</code></td>
+          <td><code>${it.model_id}</code></td>
+          <td>${it.product_type}</td>
+          <td>${it.context_status}</td>
+          <td>${it.ready_to_send ? "Да" : "Нет"}</td>
+          <td>${Number(it.duration_sec).toFixed(2)}</td>
+          <td>${it.input_tokens} / ${it.output_tokens}</td>
+          <td>${Number(it.cost_rub).toFixed(4)}</td>
+        </tr>
+      `).join("");
     }
 
-    document.getElementById("generateBtn").addEventListener("click", generateOffer);
-    document.getElementById("reviewBtn").addEventListener("click", reviewOffer);
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    document.getElementById("tabDeskBtn").addEventListener("click", () => switchTab("desk"));
+    document.getElementById("tabLogsBtn").addEventListener("click", () => switchTab("logs"));
+    document.getElementById("openTraceLink").addEventListener("click", () => switchTab("logs"));
+    document.getElementById("generateBtn").addEventListener("click", generate);
+    document.getElementById("reviewBtn").addEventListener("click", review);
+    document.getElementById("toggleEditBtn").addEventListener("click", () => {
+      editOpen = !editOpen;
+      if (currentData) renderResult(currentData);
+    });
+    document.getElementById("modelId").addEventListener("change", updateAdvancedHint);
+    document.getElementById("referenceDate").addEventListener("change", updateAdvancedHint);
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      if (!currentOfferData || !currentOfferData.ready_to_send) return;
-      await navigator.clipboard.writeText(currentOfferData.rendered_output || "");
+      if (!currentData || !currentData.ready_to_send) return;
+      await navigator.clipboard.writeText(currentData.rendered_output || "");
       const btn = document.getElementById("copyBtn");
-      const orig = btn.textContent;
-      btn.textContent = "Скопировано в буфер!";
-      setTimeout(() => { btn.textContent = orig; }, 1800);
+      btn.textContent = "Скопировано";
+      setTimeout(() => { btn.textContent = "Скопировать оффер"; }, 1600);
     });
 
     init();
